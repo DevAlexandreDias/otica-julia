@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/* Variante "lite": movimento reduzido, aparelho modesto ou sem WebGL. */
+@custom-variant lite {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-experience="lite"] *) {
+    @slot;
+  }
+}
+
+@theme {
+  /* Cores: marinho do logotipo, dourado das campanhas, madeira clara e branco da loja */
+  --color-noite: #0e1b35;
+  --color-noite-2: #142546;
+  --color-marinho: #1d3c78;
+  --color-marinho-2: #2a5096;
+  --color-marfim: #f6f2eb;
+  --color-branco: #fffdf9;
+  --color-areia: #e7ddcf;
+  --color-areia-2: #d8cab6;
+  --color-champanhe: #c6a87e;
+  --color-champanhe-claro: #e3cfae;
+  --color-bronze: #7a5d3b;
+  --color-mocha: #766454;
+  --color-grafite: #22252c;
+  --color-cinza: #5b5f68;
+  --color-linha: #d9d0c3;
+  --color-erro: #a3262f;
+  --color-sucesso: #2f6b47;
+
+  --font-display: var(--font-bodoni), "Bodoni Moda", Didot, "Bodoni 72", serif;
+  --font-sans: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  --font-script: var(--font-yellowtail), cursive;
+
+  /* Escala tipográfica (16 base, proporções clássicas) */
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-4xl: 3.75rem;
+  --text-5xl: 4.5rem;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-lux: cubic-bezier(0.55, 0, 0.78, 0);
+
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(14 27 53 / 0.06), 0 8px 24px -12px rgb(14 27 53 / 0.18);
+  --shadow-float: 0 24px 60px -24px rgb(14 27 53 / 0.45);
+
+  --animate-fade-up: fade-up 0.9s var(--ease-lux) both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-h: 4.5rem;
+    --demo-bar-h: 2.25rem;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    background: var(--color-marfim);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-grafite);
+    background: var(--color-marfim);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-marinho-2);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-champanhe-claro);
+  }
+  ::selection {
+    background: var(--color-champanhe-claro);
+    color: var(--color-noite);
+  }
+  img {
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .container-lux {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    transition:
+      background-color 0.25s var(--ease-lux),
+      color 0.25s var(--ease-lux),
+      border-color 0.25s var(--ease-lux),
+      transform 0.25s var(--ease-lux),
+      box-shadow 0.25s var(--ease-lux);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-marinho);
+    color: var(--color-branco);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-noite);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-light {
+    background: var(--color-branco);
+    color: var(--color-noite);
+  }
+  .btn-light:hover:not(:disabled) {
+    background: var(--color-champanhe-claro);
+  }
+  .btn-outline {
+    border: 1px solid currentColor;
+    color: inherit;
+    background: transparent;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: color-mix(in oklab, currentColor 10%, transparent);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    padding-inline: 0.75rem;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+
+  .link-lux {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link-lux:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-linha);
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    background: var(--color-branco);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"],
+  .chip[data-active="true"] {
+    background: var(--color-noite);
+    border-color: var(--color-noite);
+    color: var(--color-branco);
+  }
+  .chip:hover:not([aria-pressed="true"]):not([aria-checked="true"]):not([data-active="true"]) {
+    border-color: var(--color-mocha);
+  }
+
+  .demo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: color-mix(in oklab, var(--color-champanhe) 22%, var(--color-branco));
+    color: var(--color-bronze);
+    border: 1px solid color-mix(in oklab, var(--color-champanhe) 45%, transparent);
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Máscaras com o desenho de lentes: o recurso gráfico da marca. */
+  .mask-lens-round {
+    mask: radial-gradient(closest-side, #000 99%, transparent 100%);
+  }
+  .mask-lens-cat {
+    border-radius: 58% 42% 46% 54% / 44% 62% 38% 56%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "otica-julia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Boutique óptica digital da Ótica Júlia — demonstração KODEX",
+  "scripts": {
+    "predev": "node scripts/copy-mediapipe.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-mediapipe.mjs",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "renders": "node scripts/render-products.mjs",
+    "og": "node scripts/make-og.mjs",
+    "qa:a11y": "node scripts/qa/axe.mjs",
+    "qa:fluxos": "node scripts/qa/fluxos.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.34",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}
