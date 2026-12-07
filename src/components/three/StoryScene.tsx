@@ -39,6 +39,13 @@ const DESKTOP: Key[] = [
   { p: 1.0, pos: [0.75, 0.62, 0], rot: [0.22, -0.3 + TAU * 2, 0], scale: 0.62, cam: [0, 0.3, 4.6], look: [0, 0.2, 0], pedestal: 1 },
 ];
 
+/** Tablets e janelas estreitas: título em cima, armação no canto inferior direito. */
+const TABLET: Key[] = [
+  { p: 0.0, pos: [0.62, -0.7, 0], rot: [0.14, -0.62, 0.03], scale: 0.72, cam: [0, 0.12, 4.4], look: [0.3, -0.05, 0], pedestal: 0 },
+  { p: 0.1, pos: [0.45, -0.42, 0], rot: [0.12, -0.35, 0.02], scale: 0.82, cam: [0, 0.12, 4.4], look: [0.3, -0.05, 0], pedestal: 0 },
+  ...DESKTOP.slice(2),
+];
+
 const MOBILE: Key[] = [
   { p: 0.0, pos: [0, -0.62, 0], rot: [0.16, -0.55, 0.03], scale: 0.72, cam: [0, 0.1, 4.8], look: [0, -0.1, 0], pedestal: 0 },
   { p: 0.1, pos: [0, -0.4, 0], rot: [0.12, -0.35, 0.02], scale: 0.75, cam: [0, 0.1, 4.8], look: [0, -0.1, 0], pedestal: 0 },
@@ -108,9 +115,15 @@ function Rig({ product, progress, pointer, onProject, onReady }: RigProps) {
 
     const aspect = size.width / size.height;
     const portrait = aspect < 0.85;
-    const k = sample(portrait ? MOBILE : DESKTOP, progress.current ?? 0);
+    const k = sample(portrait ? MOBILE : aspect < 1.45 ? TABLET : DESKTOP, progress.current ?? 0);
     // Telas estreitas: reduz a armação para caber na largura
-    const fit = portrait ? Math.min(1, aspect / 0.62) : 1;
+    let fit = portrait ? Math.min(1, aspect / 0.62) : 1;
+    // Notebooks menores: na abertura, a armação recua para a direita, longe do título
+    const heroWeight = 1 - Math.min(1, Math.max(0, ((progress.current ?? 0) - 0.04) / 0.1));
+    if (aspect >= 1.45 && aspect < 1.85) {
+      k.pos[0] += 0.22 * heroWeight;
+      fit *= 1 - 0.12 * heroWeight;
+    }
 
     // Entrada coreografada (1,8 s)
     const intro = 1 - Math.pow(1 - Math.min(1, elapsed / 1.8), 4);

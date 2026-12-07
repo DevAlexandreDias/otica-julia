@@ -157,10 +157,10 @@ export function StoryStage() {
           ) : null}
 
           {/* CENA 0: abertura */}
-          <div className="relative z-10 flex h-full items-center max-md:items-start max-md:pt-[calc(var(--header-h)+var(--demo-bar-h)+1.75rem)] lite:min-h-svh lite:bg-[radial-gradient(120%_80%_at_70%_40%,#1d3c78_0%,#142546_38%,#0e1b35_72%)] lite:pb-16 lite:pt-32">
+          <div className="relative z-10 flex h-full items-center [@media(max-aspect-ratio:29/20)]:items-start [@media(max-aspect-ratio:29/20)]:pt-[calc(var(--header-h)+var(--demo-bar-h)+1.75rem)] lite:min-h-svh lite:bg-[radial-gradient(120%_80%_at_70%_40%,#1d3c78_0%,#142546_38%,#0e1b35_72%)] lite:pb-16 lite:pt-32">
             <div className="container-lux grid w-full items-center gap-10 lite:md:grid-cols-[1.1fr_1fr]">
-              <div data-hero-copy className="max-w-[47rem] md:pt-[var(--header-h)] lite:pt-0">
-                <h1 className="text-[clamp(2.5rem,6.1vw,5.4rem)] leading-[0.98] text-branco lite:text-[clamp(2.5rem,4.8vw,4.4rem)]">
+              <div data-hero-copy className="max-w-[56rem] [@media(min-aspect-ratio:29/20)]:pt-[var(--header-h)] lite:pt-0">
+                <h1 className="text-[clamp(2.5rem,5.6vw,5.2rem)] leading-[0.98] text-branco lite:text-[clamp(2.5rem,4.8vw,4.4rem)]">
                   <span className="block overflow-hidden pb-[0.08em]">
                     <span className="block animate-[rise_1s_var(--ease-lux)_0.35s_both]">Seu olhar merece</span>
                   </span>
