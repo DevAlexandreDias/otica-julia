@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import sharp from "sharp";
-const [url, w, h, ...ys] = process.argv.slice(2);
+const [url, w, h, ...ys] = process.argv.slice(2); // uso: node scripts/qa/narrativa.mjs URL largura altura y1 y2 ...
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const ctx = await browser.newContext({ viewport: { width: +w, height: +h }, isMobile: +w < 768, hasTouch: +w < 768 });
 const page = await ctx.newPage();

@@ -31,8 +31,8 @@ const DESKTOP: Key[] = [
   { p: 0.0, pos: [1.12, -0.04, 0], rot: [0.14, -0.62, 0.03], scale: 0.95, cam: [0, 0.12, 4.4], look: [0.3, 0, 0], pedestal: 0 },
   { p: 0.1, pos: [0.85, 0, 0], rot: [0.12, -0.35, 0.02], scale: 1, cam: [0, 0.12, 4.4], look: [0.3, 0, 0], pedestal: 0 },
   { p: 0.32, pos: [0, -0.04, 0], rot: [0.1, -0.35 + TAU, 0], scale: 1.32, cam: [0, 0.1, 4.2], look: [0, 0, 0], pedestal: 0 },
-  { p: 0.4, pos: [0.3, -0.06, 0], rot: [0.14, 0.62 + TAU, 0.02], scale: 0.98, cam: [0.7, 0.32, 3.4], look: [0.3, 0, 0], pedestal: 0 },
-  { p: 0.54, pos: [0.3, -0.06, 0], rot: [0.12, 0.5 + TAU, 0.03], scale: 0.98, cam: [0.8, 0.34, 3.3], look: [0.34, 0, 0], pedestal: 0 },
+  { p: 0.4, pos: [-0.1, -0.06, 0], rot: [0.14, 0.62 + TAU, 0.02], scale: 0.92, cam: [0.45, 0.32, 3.5], look: [0.02, 0, 0], pedestal: 0 },
+  { p: 0.54, pos: [-0.1, -0.06, 0], rot: [0.12, 0.5 + TAU, 0.03], scale: 0.92, cam: [0.55, 0.34, 3.4], look: [0.06, 0, 0], pedestal: 0 },
   { p: 0.64, pos: [-1.0, -0.02, 0], rot: [0.1, 0.35 + TAU, 0], scale: 0.92, cam: [0, 0.1, 4.4], look: [0, 0, 0], pedestal: 0 },
   { p: 0.78, pos: [-1.0, -0.02, 0], rot: [0.12, 0.65 + TAU, 0], scale: 0.92, cam: [0, 0.1, 4.4], look: [0, 0, 0], pedestal: 0 },
   { p: 0.9, pos: [0.75, 0.62, 0], rot: [0.22, -0.45 + TAU * 2, 0], scale: 0.62, cam: [0, 0.3, 4.6], look: [0, 0.2, 0], pedestal: 1 },
@@ -43,8 +43,8 @@ const MOBILE: Key[] = [
   { p: 0.0, pos: [0, -0.62, 0], rot: [0.16, -0.55, 0.03], scale: 0.72, cam: [0, 0.1, 4.8], look: [0, -0.1, 0], pedestal: 0 },
   { p: 0.1, pos: [0, -0.4, 0], rot: [0.12, -0.35, 0.02], scale: 0.75, cam: [0, 0.1, 4.8], look: [0, -0.1, 0], pedestal: 0 },
   { p: 0.32, pos: [0, -0.1, 0], rot: [0.1, -0.35 + TAU, 0], scale: 0.86, cam: [0, 0.1, 4.8], look: [0, 0, 0], pedestal: 0 },
-  { p: 0.4, pos: [-0.22, -0.05, 0], rot: [0.14, 0.62 + TAU, 0.02], scale: 0.8, cam: [0.45, 0.3, 4.1], look: [0, -0.05, 0], pedestal: 0 },
-  { p: 0.54, pos: [-0.22, -0.05, 0], rot: [0.12, 0.5 + TAU, 0.03], scale: 0.8, cam: [0.5, 0.32, 4], look: [0, -0.05, 0], pedestal: 0 },
+  { p: 0.4, pos: [0.02, -0.08, 0], rot: [0.14, 0.62 + TAU, 0.02], scale: 0.7, cam: [0.12, 0.3, 4.3], look: [0, -0.05, 0], pedestal: 0 },
+  { p: 0.54, pos: [0.02, -0.08, 0], rot: [0.12, 0.5 + TAU, 0.03], scale: 0.7, cam: [0.15, 0.32, 4.2], look: [0, -0.05, 0], pedestal: 0 },
   { p: 0.64, pos: [0, 0.75, 0], rot: [0.1, 0.35 + TAU, 0], scale: 0.55, cam: [0, 0.1, 4.8], look: [0, 0, 0], pedestal: 0 },
   { p: 0.78, pos: [0, 0.75, 0], rot: [0.12, 0.65 + TAU, 0], scale: 0.55, cam: [0, 0.1, 4.8], look: [0, 0, 0], pedestal: 0 },
   { p: 0.9, pos: [0, 0.82, 0], rot: [0.22, -0.45 + TAU * 2, 0], scale: 0.5, cam: [0, 0.3, 5], look: [0, 0.2, 0], pedestal: 1 },
@@ -79,11 +79,12 @@ interface RigProps {
   product: Product;
   progress: React.RefObject<number>;
   pointer: React.RefObject<{ x: number; y: number }>;
-  annotations: React.RefObject<Partial<Record<AnchorKey, HTMLElement | null>>>;
+  /** Recebe a posição na tela de cada ponto anotado da armação. */
+  onProject?: (key: AnchorKey, x: number, y: number, visible: boolean, width: number, height: number) => void;
   onReady?: () => void;
 }
 
-function Rig({ product, progress, pointer, annotations, onReady }: RigProps) {
+function Rig({ product, progress, pointer, onProject, onReady }: RigProps) {
   const group = useRef<THREE.Group>(null);
   const pedestal = useRef<THREE.Mesh>(null);
   const { camera, size } = useThree();
@@ -138,21 +139,16 @@ function Rig({ product, progress, pointer, annotations, onReady }: RigProps) {
     }
 
     // Anotações: projeta os pontos da armação na tela
-    const notes = annotations.current;
-    if (parts && notes) {
+    if (parts && onProject) {
       g.updateWorldMatrix(true, false);
       for (const key of ANCHOR_KEYS) {
-        const el = notes[key];
-        if (!el) continue;
         tmp.copy(parts.anchors[key]);
         tmp.z += 0.55; // mesmo deslocamento do pivô central
         tmp.applyMatrix4(g.matrixWorld).project(camera);
         const x = (tmp.x * 0.5 + 0.5) * size.width;
         const y = (-tmp.y * 0.5 + 0.5) * size.height;
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-        el.dataset.offscreen = tmp.z > 1 || x < 0 || x > size.width || y < 0 || y > size.height * 0.92 ? "true" : "false";
-        // Rótulo vira para a esquerda perto da borda direita
-        el.dataset.flip = x > size.width * 0.6 ? "true" : "false";
+        const visible = tmp.z <= 1 && x >= 0 && x <= size.width && y >= 0 && y <= size.height;
+        onProject(key, x, y, visible, size.width, size.height);
       }
     }
   });

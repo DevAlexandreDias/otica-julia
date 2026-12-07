@@ -19,13 +19,18 @@ const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr:
 const HERO_PRODUCT = getProduct("manaira")!;
 const TEASER = ["jacuma", "picaozinho", "seixas"].map((s) => getProduct(s)!).filter(Boolean);
 
-const NOTES: { key: AnchorKey; title: string; text: string }[] = [
-  { key: "finish", title: "Acabamento", text: "Cor, brilho e textura do material." },
-  { key: "temple", title: "Hastes", text: "Levam o desenho da frente até a orelha." },
-  { key: "bridge", title: "Ponte", text: "Define como a armação assenta no nariz." },
-  { key: "lens", title: "Lentes", text: "A escolha certa depende da sua receita e do seu uso." },
-  { key: "silhouette", title: "Silhueta", text: "O formato que muda a expressão do rosto." },
+/**
+ * Anotações da cena 2. Os rótulos ficam em colunas fixas (slot = posição em
+ * fração da tela); um fio liga cada rótulo ao ponto correspondente da armação.
+ */
+const NOTES: { key: AnchorKey; title: string; text: string; side: "left" | "right"; slot: { x: number; y: number }; mobile: { x: number; y: number } | null }[] = [
+  { key: "finish", title: "Acabamento", text: "Cor, brilho e textura do material.", side: "right", slot: { x: 0.74, y: 0.3 }, mobile: { x: 0.6, y: 0.36 } },
+  { key: "temple", title: "Hastes", text: "Levam o desenho da frente até a orelha.", side: "right", slot: { x: 0.74, y: 0.45 }, mobile: null },
+  { key: "lens", title: "Lentes", text: "A escolha certa depende da sua receita e do seu uso.", side: "right", slot: { x: 0.74, y: 0.6 }, mobile: { x: 0.56, y: 0.7 } },
+  { key: "bridge", title: "Ponte", text: "Define como a armação assenta no nariz.", side: "left", slot: { x: 0.07, y: 0.58 }, mobile: { x: 0.06, y: 0.74 } },
+  { key: "silhouette", title: "Silhueta", text: "O formato que muda a expressão do rosto.", side: "left", slot: { x: 0.07, y: 0.74 }, mobile: null },
 ];
+const LABEL_W = 216;
 
 const SCENES = ["Primeiro olhar", "Desenho", "Transformação", "Coleção"];
 
@@ -33,7 +38,29 @@ export function StoryStage() {
   const root = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
-  const notes = useRef<Partial<Record<AnchorKey, HTMLElement | null>>>({});
+  const pins = useRef<Partial<Record<AnchorKey, HTMLElement | null>>>({});
+  const lines = useRef<Partial<Record<AnchorKey, SVGLineElement | null>>>({});
+
+  const onProject = (key: AnchorKey, x: number, y: number, visible: boolean, w: number, h: number) => {
+    const note = NOTES.find((n) => n.key === key)!;
+    const slot = w < 768 ? note.mobile : note.slot;
+    const pin = pins.current[key];
+    const line = lines.current[key];
+    const show = visible && !!slot;
+    if (pin) {
+      pin.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      pin.style.opacity = show ? "1" : "0";
+    }
+    if (line && slot) {
+      const lx = note.side === "right" ? slot.x * w - 10 : slot.x * w + Math.min(LABEL_W, w * 0.4) + 10;
+      const ly = slot.y * h + 9;
+      line.setAttribute("x1", x.toFixed(1));
+      line.setAttribute("y1", y.toFixed(1));
+      line.setAttribute("x2", lx.toFixed(1));
+      line.setAttribute("y2", ly.toFixed(1));
+    }
+    if (line) line.style.opacity = show ? "1" : "0";
+  };
   const [full, setFull] = useState(false);
   const [inView, setInView] = useState(true);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -125,7 +152,7 @@ export function StoryStage() {
 
           {full ? (
             <div className={`absolute inset-0 transition-opacity duration-1000 ${canvasReady ? "opacity-100" : "opacity-0"}`}>
-              <StoryScene product={HERO_PRODUCT} progress={progress} pointer={pointer} annotations={notes} active={inView} onReady={() => setCanvasReady(true)} />
+              <StoryScene product={HERO_PRODUCT} progress={progress} pointer={pointer} onProject={onProject} active={inView} onReady={() => setCanvasReady(true)} />
             </div>
           ) : null}
 
@@ -185,20 +212,40 @@ export function StoryStage() {
             <div className="lite:container-lux lite:mt-10 lite:grid lite:gap-8 lite:md:grid-cols-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={asset("/editorial/detalhe.webp")} alt="Detalhe da dobradiça e da haste de uma armação em acetato tartaruga" className="hidden w-full rounded-3xl bg-noite-2 lite:block" loading="lazy" width={1400} height={1400} />
+              {/* Fios e pontos (só na experiência completa) */}
+              <svg aria-hidden className="absolute inset-0 size-full lite:hidden">
+                {NOTES.map((n) => (
+                  <line
+                    key={n.key}
+                    ref={(el) => {
+                      lines.current[n.key] = el;
+                    }}
+                    stroke="#c6a87e"
+                    strokeOpacity="0.7"
+                    strokeWidth="1"
+                    style={{ opacity: 0 }}
+                  />
+                ))}
+              </svg>
+              {NOTES.map((n) => (
+                <span
+                  key={n.key}
+                  aria-hidden
+                  ref={(el) => {
+                    pins.current[n.key] = el;
+                  }}
+                  className="absolute left-0 top-0 -ml-[5px] -mt-[5px] block size-2.5 rounded-full bg-champanhe opacity-0 ring-4 ring-champanhe/25 lite:hidden"
+                />
+              ))}
               <ul className="lite:space-y-5 lite:self-center">
                 {NOTES.map((n) => (
                   <li
                     key={n.key}
-                    ref={(el) => {
-                      notes.current[n.key] = el;
-                    }}
-                    className="note group absolute left-0 top-0 w-0 data-[offscreen=true]:opacity-0 max-md:[&:nth-child(n+4)]:hidden lite:static lite:w-auto lite:!transform-none lite:max-md:[&:nth-child(n+4)]:block"
+                    style={{ ["--x" as string]: `${n.slot.x * 100}%`, ["--y" as string]: `${n.slot.y * 100}%`, ["--mx" as string]: `${(n.mobile?.x ?? 0) * 100}%`, ["--my" as string]: `${(n.mobile?.y ?? 0) * 100}%` }}
+                    className={`absolute left-[var(--x)] top-[var(--y)] w-[13.5rem] border-t border-champanhe/70 pt-2 max-md:left-[var(--mx)] max-md:top-[var(--my)] max-md:w-auto ${n.mobile ? "" : "max-md:hidden"} ${n.side === "left" ? "text-left" : ""} lite:static lite:block lite:w-auto lite:border-0 lite:pt-0`}
                   >
-                    <span aria-hidden className="absolute -left-[5px] -top-[5px] block size-2.5 rounded-full bg-champanhe ring-4 ring-champanhe/25 lite:hidden" />
-                    <span className="absolute left-6 top-0 block w-[13.5rem] border-t max-md:w-auto max-md:whitespace-nowrap border-champanhe/70 pt-2 group-data-[flip=true]:left-auto group-data-[flip=true]:right-6 group-data-[flip=true]:text-right lite:static lite:w-auto lite:border-0 lite:pt-0 lite:group-data-[flip=true]:text-left">
-                      <span className="block font-sans text-sm font-semibold text-champanhe-claro">{n.title}</span>
-                      <span className="mt-0.5 block text-[0.85rem] leading-snug text-branco/80 max-md:hidden lite:max-md:block">{n.text}</span>
-                    </span>
+                    <span className="block font-sans text-sm font-semibold text-champanhe-claro">{n.title}</span>
+                    <span className="mt-0.5 block text-[0.85rem] leading-snug text-branco/80 max-md:hidden lite:max-md:block">{n.text}</span>
                   </li>
                 ))}
               </ul>
