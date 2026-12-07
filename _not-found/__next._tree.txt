@@ -1,0 +1,4 @@
+:HL["/otica-julia/_next/static/chunks/3du05xv4y0pyu.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"BpiN9uPqe1nye3mAcbM5n","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
