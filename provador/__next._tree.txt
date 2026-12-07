@@ -1,8 +1,8 @@
-:HL["/otica-julia/_next/static/chunks/3du05xv4y0pyu.css","style"]
+:HL["/otica-julia/_next/static/chunks/36bkszrjnqidj.css","style"]
 :HL["/otica-julia/_next/static/media/bodoni_moda-s.p.0upi7cxdvpner.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/otica-julia/_next/static/media/jost-s.p.2_4ymh7gr-8lu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/otica-julia/_next/static/media/yellowtail-s.p.1wc8_oedgb9la.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"provador","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":96,"c":"$Q2"}]]
-0:{"b":"BpiN9uPqe1nye3mAcbM5n","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"k5zqb9MrsA-j7oC7dcwC1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
