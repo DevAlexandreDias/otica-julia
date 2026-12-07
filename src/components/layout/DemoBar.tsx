@@ -61,13 +61,14 @@ export function DemoBar() {
               <li>Nome, bio e Instagram {business.instagram.handle}</li>
               <li>Telefone {business.phone.display} e e-mail</li>
               <li>Localização: {business.address.venue}</li>
-              <li>Grifes citadas nos destaques: {business.brands.map((b) => b.name).join(", ")}</li>
+              <li>Grifes do Instagram: {business.brands.filter((b) => b.status === "verificado").map((b) => b.name).join(", ")}</li>
             </ul>
           </section>
           <section>
             <h3 className="font-sans text-base font-semibold text-noite">Ilustrativo nesta versão</h3>
             <ul className="mt-3 space-y-2 text-cinza">
-              <li>Os 12 modelos, nomes, referências e imagens, gerados em 3D</li>
+              <li>Os modelos de cada grife: desenhos 3D ilustrativos, sem fotos, logos ou referências oficiais das marcas</li>
+              <li>{business.brands.filter((b) => b.status !== "verificado").map((b) => b.name).join(" e ")}: incluídas na vitrine, a confirmar com a loja</li>
               <li>Logotipo redesenhado em fonte parecida, até receber o arquivo oficial</li>
               <li>Botões de WhatsApp mostram a mensagem, mas não enviam</li>
               <li>Horários, formas de pagamento e preços: ainda não informados</li>

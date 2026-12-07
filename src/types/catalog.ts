@@ -94,7 +94,7 @@ export interface Product {
   reference: string;
   /** true = dado fictício para a demonstração; nunca exibir como estoque real. */
   demo: boolean;
-  /** Marca verificada. null quando o produto é demonstrativo. */
+  /** Slug da grife (src/data/brands.ts). */
   brand: string | null;
   category: Category;
   audience: Audience;

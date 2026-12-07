@@ -19,6 +19,7 @@ export function Footer() {
           <h2 className="font-sans text-sm font-semibold text-branco">Explore</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             <li><Link className="link-lux" href="/colecao/">Coleção</Link></li>
+            <li><Link className="link-lux" href="/#grifes">Grifes</Link></li>
             <li><Link className="link-lux" href="/colecao/?categoria=sol">Óculos de sol</Link></li>
             <li><Link className="link-lux" href="/colecao/?categoria=grau">Óculos de grau</Link></li>
             <li><Link className="link-lux" href="/#estilo">Guia de estilo</Link></li>

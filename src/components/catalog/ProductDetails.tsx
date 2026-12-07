@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Box, ChevronRight, Expand, Minus, Plus, RotateCcw, RotateCw, ScanFace, Undo2 } from "lucide-react";
 import type { Product } from "@/types/catalog";
-import { getVariant, products } from "@/data/products";
+import { fullName, getVariant, products } from "@/data/products";
+import { getBrand } from "@/data/brands";
 import { audienceLabel, categoryLabel, materialLabel, shapeLabel } from "@/data/labels";
 import { relatedProducts } from "@/lib/catalog";
 import { asset } from "@/lib/paths";
@@ -38,6 +39,7 @@ export function ProductDetails({ product }: { product: Product }) {
   const [has3D, setHas3D] = useState(false);
   const viewer = useRef<ShowroomHandle>(null);
   const related = relatedProducts(product, products, 3);
+  const brand = getBrand(product.brand);
 
   useEffect(() => {
     track("product_view", { slug: product.slug, from: "page" });
@@ -52,7 +54,7 @@ export function ProductDetails({ product }: { product: Product }) {
   };
 
   const img = view === "angle" ? variant.images.angle : variant.images.front;
-  const alt = `${product.name}, ${variant.name}, vista ${view === "angle" ? "lateral" : "frontal"}`;
+  const alt = `${fullName(product)}, ${variant.name}, vista ${view === "angle" ? "lateral" : "frontal"} (imagem ilustrativa)`;
   const thumbs: { id: View; label: string; src?: string }[] = [
     { id: "front", label: "Frente", src: variant.images.front },
     { id: "angle", label: "Lateral", src: variant.images.angle },
@@ -68,7 +70,7 @@ export function ProductDetails({ product }: { product: Product }) {
           <li aria-hidden><ChevronRight className="size-3.5" /></li>
           <li><Link href="/colecao/" className="link-lux">Coleção</Link></li>
           <li aria-hidden><ChevronRight className="size-3.5" /></li>
-          <li><Link href={`/colecao/?categoria=${product.category}`} className="link-lux">{categoryLabel[product.category]}</Link></li>
+          {brand ? <li><Link href={`/colecao/?marca=${brand.slug}`} className="link-lux">{brand.name}</Link></li> : <li><Link href={`/colecao/?categoria=${product.category}`} className="link-lux">{categoryLabel[product.category]}</Link></li>}
           <li aria-hidden><ChevronRight className="size-3.5" /></li>
           <li aria-current="page" className="text-noite">{product.name}</li>
         </ol>
@@ -100,7 +102,7 @@ export function ProductDetails({ product }: { product: Product }) {
                 </button>
               </>
             )}
-            <div className="pointer-events-none absolute left-5 top-5 flex gap-2">{view !== "3d" && product.demo ? <span className="demo-tag">Imagem gerada em 3D</span> : null}</div>
+            <div className="pointer-events-none absolute left-5 top-5 flex gap-2">{view !== "3d" && product.demo ? <span className="demo-tag">Imagem ilustrativa em 3D</span> : null}</div>
           </div>
           <div className="mt-4 flex gap-3" role="group" aria-label="Vistas do produto">
             {thumbs.map((t) => (
@@ -126,13 +128,18 @@ export function ProductDetails({ product }: { product: Product }) {
         {/* Informações */}
         <div>
           <div className="flex flex-wrap gap-2">
-            {product.demo ? <span className="demo-tag">Modelo demonstrativo</span> : null}
+            {product.demo ? <span className="demo-tag">Modelo ilustrativo</span> : null}
             {product.isNew ? <span className="rounded-full bg-noite px-2.5 py-1 text-xs font-medium text-branco">Novidade</span> : null}
           </div>
-          <h1 className="mt-4 text-[clamp(3rem,6vw,4.6rem)] leading-none text-noite">{product.name}</h1>
-          <p className="mt-2 text-sm text-cinza">
-            {product.brand ?? "Coleção demonstrativa"}, ref. {product.reference}
-          </p>
+          <h1 className="mt-5 text-noite">
+            {brand ? (
+              <Link href={`/colecao/?marca=${brand.slug}`} className="block w-fit font-sans text-base font-semibold tracking-[0.03em] text-bronze hover:underline hover:underline-offset-4">
+                {brand.name}
+              </Link>
+            ) : null}{" "}
+            <span className="mt-2 block text-[clamp(2.8rem,5.6vw,4.4rem)] leading-none">{product.name}</span>
+          </h1>
+          <p className="mt-3 text-sm text-cinza">Ref. {product.reference}</p>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">{product.description}</p>
 
           <Swatches product={product} value={variant.id} onChange={changeVariant} size="lg" showLabel className="mt-8" />
@@ -141,7 +148,7 @@ export function ProductDetails({ product }: { product: Product }) {
             Consultar disponibilidade no WhatsApp
           </WhatsAppButton>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <FavoriteButton slug={product.slug} name={product.name} withLabel className="shadow-none ring-1 ring-linha" />
+            <FavoriteButton slug={product.slug} name={fullName(product)} withLabel className="shadow-none ring-1 ring-linha" />
             <Link href={`/provador/?p=${product.slug}&cor=${variant.id}`} className="link-lux inline-flex items-center gap-2 text-sm font-medium text-marinho">
               <ScanFace aria-hidden className="size-4" />
               Ver no provador demonstrativo
@@ -150,6 +157,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
           <dl className="mt-10 divide-y divide-linha border-y border-linha text-[0.95rem]">
             {[
+              ["Marca", brand?.name ?? "A confirmar"],
               ["Indicação", categoryLabel[product.category]],
               ["Formato", shapeLabel[product.shape]],
               ["Material", materialLabel[product.material]],
@@ -166,7 +174,7 @@ export function ProductDetails({ product }: { product: Product }) {
             ))}
           </dl>
           <p className="mt-4 text-xs leading-relaxed text-cinza">
-            Imagens geradas a partir de um modelo 3D conceitual. Cores podem variar conforme a tela. A escolha das lentes depende da sua receita e é feita com a equipe.
+            Imagens geradas a partir de um modelo 3D ilustrativo: não são fotos oficiais da marca. A referência real e a disponibilidade são confirmadas pela equipe. A escolha das lentes depende da sua receita.
           </p>
         </div>
       </div>
@@ -184,7 +192,7 @@ export function ProductDetails({ product }: { product: Product }) {
         </ul>
       </section>
 
-      <Dialog open={zoom} onClose={() => setZoom(false)} title={`${product.name} ampliado`} description="Role ou arraste para ver os detalhes" className="!w-[min(100%-1rem,80rem)]">
+      <Dialog open={zoom} onClose={() => setZoom(false)} title={`${fullName(product)} ampliado`} description="Role ou arraste para ver os detalhes" className="!w-[min(100%-1rem,80rem)]">
         <div className="max-h-[78dvh] overflow-auto px-4 pb-6 pt-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(img)} alt={alt} className="w-[180%] max-w-none bg-[radial-gradient(90%_80%_at_50%_35%,#fffdf9_0%,#efe7db_70%,#e7ddcf_100%)] md:w-[150%]" width={1600} height={1200} />

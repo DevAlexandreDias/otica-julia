@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { business } from "@/data/business";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { generalMessage } from "@/lib/whatsapp";
@@ -30,14 +31,19 @@ export function BrandStory() {
           </p>
 
           <div className="mt-10 border-t border-linha pt-8">
-            <h3 className="font-sans text-sm font-semibold text-noite">Grifes que aparecem no perfil da loja</h3>
+            <h3 className="font-sans text-sm font-semibold text-noite">Grifes da vitrine</h3>
             <ul className="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-2 font-display text-[1.65rem] text-noite/85">
               {business.brands.map((b) => (
-                <li key={b.name}>{b.name}</li>
+                <li key={b.slug}>
+                  <Link href={`/colecao/?marca=${b.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                    {b.name}
+                  </Link>
+                </li>
               ))}
             </ul>
             <p className="mt-4 text-sm text-cinza">
-              Lentes: o perfil divulga lentes {business.lensBrands.map((l) => l.name).join(", ")}. A disponibilidade de cada marca e modelo é confirmada pela equipe.
+              {business.brands.filter((b) => b.status === "verificado").map((b) => b.name).join(", ")} aparecem no Instagram da loja;{" "}
+              {business.brands.filter((b) => b.status !== "verificado").map((b) => b.name).join(" e ")} foram incluídas nesta demonstração e serão confirmadas. Lentes: o perfil divulga lentes {business.lensBrands.map((l) => l.name).join(", ")}.
             </p>
           </div>
 

@@ -7,7 +7,7 @@ const pick = (slug: string) => getProduct(slug)!;
 
 /** Vitrine da home: composição editorial com cards de tamanhos diferentes. */
 export function CollectionShowcase() {
-  const shapes = new Set(products.map((p) => p.shape)).size;
+  const brandCount = new Set(products.map((p) => p.brand)).size;
   return (
     <section id="colecao" aria-labelledby="colecao-titulo" className="bg-marfim py-[clamp(5rem,10vw,9rem)]">
       <div className="container-lux grid gap-x-6 gap-y-14 md:grid-cols-6">
@@ -16,7 +16,7 @@ export function CollectionShowcase() {
             A coleção
           </h2>
           <p className="mt-5 max-w-sm text-[1.0625rem] leading-relaxed text-cinza">
-            Armações de grau e de sol para explorar com calma: formatos, cores e materiais lado a lado.
+            Armações de grau e óculos de sol de várias grifes, para comparar formatos, cores e materiais lado a lado.
           </p>
           <ul className="mt-7 flex flex-wrap gap-2" aria-label="Atalhos da coleção">
             <li><Link className="chip" href="/colecao/?categoria=grau">Óculos de grau</Link></li>
@@ -25,15 +25,15 @@ export function CollectionShowcase() {
           </ul>
           <p className="mt-7 max-w-sm text-sm text-cinza">
             <span className="demo-tag mr-2 align-middle">Demonstração</span>
-            Modelos criados para apresentar a experiência. O catálogo real entra com as fotos da loja.
+            Imagens ilustrativas em 3D, organizadas por grife. O catálogo real entra com as fotos e referências da loja.
           </p>
         </div>
 
         <div className="md:col-span-4">
-          <ProductCard product={pick("areia-vermelha")} size="wide" />
+          <ProductCard product={pick("ray-ban-aviador-metal")} size="wide" />
         </div>
 
-        {["manaira", "cabo-branco", "tambau"].map((slug) => (
+        {["ralph-lauren-gatinho-acetato", "versace-redondo-oversized", "mormaii-retangular-esportivo"].map((slug) => (
           <div key={slug} className="md:col-span-2">
             <ProductCard product={pick(slug)} />
           </div>
@@ -54,13 +54,13 @@ export function CollectionShowcase() {
           />
           <div className="absolute inset-0 -z-20 bg-[radial-gradient(80%_70%_at_50%_100%,#2a5096_0%,#142546_55%,#0e1b35_100%)]" />
           <p className="max-w-md font-display text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.08]">
-            {products.length} modelos em {shapes} formatos, do discreto ao marcante.
+            {products.length} modelos de {brandCount} grifes, do discreto ao marcante.
           </p>
           <span className="btn btn-light mt-8 w-fit">Ver todos os modelos</span>
         </Link>
 
         <div className="md:col-span-2">
-          <ProductCard product={pick("bessa")} />
+          <ProductCard product={pick("vogue-gatinho-oversized")} />
         </div>
       </div>
     </section>

@@ -5,9 +5,10 @@ import { availableOptions } from "@/lib/catalog";
 import { products } from "@/data/products";
 import { audienceLabel, categoryLabel, colorFamilyLabel, colorFamilySwatch, materialLabel, shapeLabel } from "@/data/labels";
 import { formatBRL } from "@/lib/text";
+import { brandName } from "@/data/brands";
 import { ShapeIcon } from "@/components/style-quiz/ShapeIcon";
 
-type ListKey = "categoria" | "publico" | "formato" | "material" | "cor";
+type ListKey = "marca" | "categoria" | "publico" | "formato" | "material" | "cor";
 
 interface Props {
   filters: CatalogFilters;
@@ -37,6 +38,15 @@ export function FilterPanel({ filters, onChange, idPrefix }: Props) {
 
   return (
     <div>
+      {group(
+        "Marca",
+        opts.marca.map((m) => (
+          <label key={m} className={checkChip}>
+            <input type="checkbox" className="sr-only" checked={filters.marca.includes(m)} onChange={() => toggle("marca", m)} />
+            {brandName(m)}
+          </label>
+        )),
+      )}
       {group(
         "Categoria",
         opts.categoria.map((c) => (

@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, RotateCw, Undo2 } from "lucide-react";
-import { getProduct } from "@/data/products";
+import { fullName, getProduct } from "@/data/products";
+import { brandName } from "@/data/brands";
 import { categoryLabel, materialLabel, shapeLabel } from "@/data/labels";
 import { asset } from "@/lib/paths";
 import { productMessage } from "@/lib/whatsapp";
@@ -15,7 +16,7 @@ import type { ShowroomHandle } from "@/components/three/ShowroomScene";
 
 const ShowroomScene = dynamic(() => import("@/components/three/ShowroomScene"), { ssr: false });
 
-const MODELS = ["manaira", "tambau", "cabo-branco", "bessa", "penha"].map((s) => getProduct(s)!);
+const MODELS = ["ralph-lauren-gatinho-acetato", "ray-ban-aviador-metal", "mormaii-ponte-dupla", "vogue-gatinho-oversized", "ray-ban-redondo-metal"].map((s) => getProduct(s)!);
 
 export function Showroom() {
   const [index, setIndex] = useState(0);
@@ -71,7 +72,7 @@ export function Showroom() {
               <ShowroomScene ref={sceneRef} product={product} variant={variant} onInteract={() => interact("drag")} />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={asset(view === "front" ? variant.images.front : variant.images.angle)} alt={`${product.name}, ${variant.name}`} className="size-full object-contain p-[8%]" loading="lazy" width={1600} height={1200} />
+              <img src={asset(view === "front" ? variant.images.front : variant.images.angle)} alt={`${fullName(product)}, ${variant.name} (imagem ilustrativa)`} className="size-full object-contain p-[8%]" loading="lazy" width={1600} height={1200} />
             )}
 
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
@@ -129,14 +130,15 @@ export function Showroom() {
                   tabIndex={i === index ? 0 : -1}
                   className="shrink-0 rounded-full px-4 py-2.5 text-sm text-branco/70 transition hover:text-branco aria-selected:bg-branco aria-selected:text-noite"
                 >
-                  {m.name}
+                  {fullName(m)}
                 </button>
               ))}
             </div>
 
             <div id="showroom-detalhes" role="tabpanel" aria-live="polite" className="mt-6 flex flex-1 flex-col">
-              <span className="demo-tag w-fit">Modelo demonstrativo</span>
-              <h3 className="mt-3 text-[2.6rem] leading-tight">{product.name}</h3>
+              <span className="demo-tag w-fit">Modelo ilustrativo</span>
+              <p className="mt-4 font-sans text-sm font-semibold tracking-[0.03em] text-champanhe-claro">{brandName(product.brand)}</p>
+              <h3 className="mt-1 text-[2.6rem] leading-tight">{product.name}</h3>
               <p className="mt-1 text-sm text-branco/60">Ref. {product.reference}</p>
               <p className="mt-4 leading-relaxed text-branco/80">{product.description}</p>
               <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-branco/12 py-5 text-sm">

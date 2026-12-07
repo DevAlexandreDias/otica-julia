@@ -41,10 +41,10 @@ async function snap(page, label) { shots.push({ label, buf: await page.screensho
   await page.waitForTimeout(400);
   await page.locator("#assistente").getByRole("button", { name: "Vocês têm óculos de sol?" }).click();
   await page.waitForTimeout(900);
-  await page.fill("#assistente-campo", "quanto custa a Bessa?");
+  await page.fill("#assistente-campo", "quanto custa o Aviador Metal?");
   await page.keyboard.press("Enter");
   await page.waitForTimeout(900);
-  await page.fill("#assistente-campo", "aceita pix?");
+  await page.fill("#assistente-campo", "vocês têm mormaii?");
   await page.keyboard.press("Enter");
   await page.waitForTimeout(900);
   const bot = await page.locator("#assistente p.w-fit").allTextContents();
@@ -63,16 +63,16 @@ async function snap(page, label) { shots.push({ label, buf: await page.screensho
   await aside.getByText("Gatinho", { exact: true }).click();
   await page.waitForTimeout(700);
   log("catalog url:", page.url().replace(BASE, ""), "| count:", await page.locator("p[aria-live=polite]").first().textContent());
-  await page.fill("#busca", "areia");
+  await page.fill("#busca", "ray ban");
   await page.waitForTimeout(800);
   log("search url:", page.url().replace(BASE, ""), "| count:", await page.locator("p[aria-live=polite]").first().textContent());
   await page.getByRole("button", { name: "Limpar filtros" }).first().click();
   await page.waitForTimeout(700);
   log("after clear:", await page.locator("p[aria-live=polite]").first().textContent());
-  await page.getByRole("button", { name: "Favoritar Bessa" }).click();
+  await page.getByRole("button", { name: "Favoritar Vogue Eyewear Gatinho Oversized" }).click();
   await page.waitForTimeout(400);
   log("fav header:", await page.locator("header a[href*='favoritos']").getAttribute("aria-label"));
-  await page.getByRole("button", { name: /Visualização rápida de Manaíra/ }).click();
+  await page.getByRole("button", { name: /Visualização rápida de Ralph Lauren Gatinho Acetato/ }).click();
   await page.waitForTimeout(600);
   await snap(page, "quick-view");
   await page.keyboard.press("Escape");
@@ -86,7 +86,7 @@ async function snap(page, label) { shots.push({ label, buf: await page.screensho
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/provador/?p=bessa`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/provador/?p=vogue-gatinho-oversized`, { waitUntil: "networkidle" });
   await page.waitForTimeout(800);
   await snap(page, "provador-mobile");
   await page.getByRole("button", { name: "Abrir menu" }).click();

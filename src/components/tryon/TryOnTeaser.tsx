@@ -3,7 +3,7 @@ import { asset } from "@/lib/paths";
 import { getProduct } from "@/data/products";
 import { FaceIllustration } from "./FaceIllustration";
 
-const SAMPLE = getProduct("areia-vermelha")!;
+const SAMPLE = getProduct("versace-redondo-oversized")!;
 
 /** Chamada para o provador demonstrativo. */
 export function TryOnTeaser() {

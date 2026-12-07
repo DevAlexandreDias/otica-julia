@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { collections } from "@/data/collections";
-import { getProduct } from "@/data/products";
+import { fullName, getProduct } from "@/data/products";
 import { asset } from "@/lib/paths";
 import { Reveal } from "@/components/ui/Reveal";
 
 const productNames = (slugs: string[]) =>
   slugs
-    .map((s) => getProduct(s)?.name)
+    .map((s) => {
+      const p = getProduct(s);
+      return p ? fullName(p) : undefined;
+    })
     .filter(Boolean)
     .join(", ");
 

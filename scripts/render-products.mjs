@@ -88,12 +88,12 @@ if (!onlyExtras) {
 
 if (onlyExtras || !only.length) {
   const extras = [
-    { url: `${STUDIO}?p=manaira&v=tartaruga&view=hero`, out: "public/editorial/hero.webp", w: 1800, h: 1200 },
-    { url: `${STUDIO}?p=manaira&v=tartaruga&view=macro`, out: "public/editorial/detalhe.webp", w: 1400, h: 1400 },
-    { url: `${STUDIO}?p=areia-vermelha&v=vinho-rose&view=hero`, out: "public/editorial/still-areia-vermelha.webp", w: 1600, h: 1600 },
-    { url: `${STUDIO}?p=cabo-branco&v=dourado&view=superior`, out: "public/editorial/still-cabo-branco.webp", w: 1600, h: 1600 },
-    { url: `${STUDIO}?p=tambau&v=dourado-verde&view=hero`, out: "public/editorial/still-tambau.webp", w: 1600, h: 1600 },
-    { url: `${STUDIO}?p=manaira&view=trio`, out: "public/editorial/trio.webp", w: 2000, h: 1000 },
+    { url: `${STUDIO}?p=ralph-lauren-gatinho-acetato&v=tartaruga&view=hero`, out: "public/editorial/hero.webp", w: 1800, h: 1200 },
+    { url: `${STUDIO}?p=ralph-lauren-gatinho-acetato&v=tartaruga&view=macro`, out: "public/editorial/detalhe.webp", w: 1400, h: 1400 },
+    { url: `${STUDIO}?p=versace-redondo-oversized&v=vinho-rose&view=hero`, out: "public/editorial/still-areia-vermelha.webp", w: 1600, h: 1600 },
+    { url: `${STUDIO}?p=ray-ban-redondo-metal&v=dourado&view=superior`, out: "public/editorial/still-cabo-branco.webp", w: 1600, h: 1600 },
+    { url: `${STUDIO}?p=ray-ban-aviador-metal&v=dourado-verde&view=hero`, out: "public/editorial/still-tambau.webp", w: 1600, h: 1600 },
+    { url: `${STUDIO}?p=ralph-lauren-gatinho-acetato&view=trio`, out: "public/editorial/trio.webp", w: 2000, h: 1000 },
   ];
   for (const e of extras) {
     const t = Date.now();

@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 const BASE = process.argv[2] ?? "http://localhost:3100";
-const pages = ["/?exp=lite", "/colecao/", "/produto/manaira/", "/provador/", "/privacidade/", "/rota-inexistente/"];
+const pages = ["/?exp=lite", "/colecao/", "/produto/ralph-lauren-gatinho-acetato/", "/provador/", "/privacidade/", "/rota-inexistente/"];
 const browser = await chromium.launch();
 for (const w of [1280, 390]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });

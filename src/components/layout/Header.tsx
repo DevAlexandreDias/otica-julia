@@ -13,7 +13,8 @@ import { generalMessage } from "@/lib/whatsapp";
 
 const NAV = [
   { href: "/colecao/", label: "Coleção" },
-  { href: "/#estilo", label: "Encontre seu estilo" },
+  { href: "/#grifes", label: "Grifes" },
+  { href: "/#estilo", label: "Seu estilo" },
   { href: "/#showroom", label: "Experimente" },
   ...(site.features.tryOnInNavigation ? [{ href: "/provador/", label: "Provador" }] : []),
   { href: "/#sobre", label: "A loja" },

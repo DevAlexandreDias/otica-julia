@@ -22,7 +22,7 @@ export function LocalBusinessJsonLd() {
     },
     geo: { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng },
     hasMap: business.mapsUrl,
-    brand: business.brands.map((b) => ({ "@type": "Brand", name: b.name })),
+    brand: business.brands.filter((b) => b.status === "verificado").map((b) => ({ "@type": "Brand", name: b.name })),
   };
   // Escapa "<" para impedir fechamento prematuro da tag script
   const json = JSON.stringify(data).replace(/</g, "\\u003c");

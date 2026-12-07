@@ -11,7 +11,7 @@ export const collections: Collection[] = [
     lede: "Linhas clássicas, composição leve.",
     description:
       "Aros finos e formatos que atravessam décadas. Peças que acompanham o rosto com discrição e funcionam em qualquer ocasião.",
-    productSlugs: ["cabo-branco", "altiplano", "picaozinho", "lucena"],
+    productSlugs: ["ray-ban-redondo-metal", "guess-redondo-fino", "vogue-oval-translucido", "max-co-quadrado-metal"],
   },
   {
     id: "personalidade",
@@ -20,7 +20,7 @@ export const collections: Collection[] = [
     lede: "Cor, volume e presença.",
     description:
       "Armações encorpadas, cantos marcados e cores profundas, para quem usa óculos como parte do próprio estilo.",
-    productSlugs: ["manaira", "bessa", "areia-vermelha", "jacuma"],
+    productSlugs: ["ralph-lauren-gatinho-acetato", "vogue-gatinho-oversized", "versace-redondo-oversized", "colcci-quadrado-encorpado"],
   },
   {
     id: "novas-perspectivas",
@@ -29,6 +29,6 @@ export const collections: Collection[] = [
     lede: "Luz, textura e contraste.",
     description:
       "Formas contemporâneas, materiais combinados e lentes que transformam a luz do dia em parte do visual.",
-    productSlugs: ["tambau", "miramar", "seixas", "penha"],
+    productSlugs: ["ray-ban-aviador-metal", "mormaii-retangular-esportivo", "mormaii-ponte-dupla", "ralph-lauren-quadrado-classico"],
   },
 ];

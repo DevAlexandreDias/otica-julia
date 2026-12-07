@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Info } from "lucide-react";
-import { getProduct, getVariant, products } from "@/data/products";
+import { fullName, getProduct, getVariant, products } from "@/data/products";
+import { brandName } from "@/data/brands";
 import { site } from "@/data/business";
 import { asset } from "@/lib/paths";
 import { productMessage } from "@/lib/whatsapp";
@@ -19,7 +20,7 @@ const CameraTryOn = dynamic(() => import("./CameraTryOn").then((m) => m.CameraTr
 export function TryOn() {
   const params = useSearchParams();
   const cameraEnabled = site.features.tryOnCamera || params.get("beta") === "camera";
-  const initial = getProduct(params.get("p") ?? "") ?? getProduct("manaira")!;
+  const initial = getProduct(params.get("p") ?? "") ?? getProduct("ralph-lauren-gatinho-acetato")!;
   const [slug, setSlug] = useState(initial.slug);
   const product = getProduct(slug)!;
   const [variantId, setVariantId] = useState(getVariant(initial, params.get("cor")).id);
@@ -86,7 +87,7 @@ export function TryOn() {
                 <img
                   key={variant.images.tryOn}
                   src={asset(variant.images.tryOn)}
-                  alt={`Armação ${product.name}, ${variant.name}, posicionada sobre o rosto ilustrado`}
+                  alt={`Armação ${fullName(product)}, ${variant.name}, posicionada sobre o rosto ilustrado`}
                   width={1200}
                   height={460}
                   draggable={false}
@@ -123,7 +124,7 @@ export function TryOn() {
               <p className="mx-auto mt-3 max-w-xl text-center text-xs text-cinza">Arraste a armação ou use os controles para ajustar.</p>
             </>
           ) : (
-            <CameraTryOn overlaySrc={variant.images.tryOn} productName={product.name} onStop={() => setMode("ilustrado")} />
+            <CameraTryOn overlaySrc={variant.images.tryOn} productName={fullName(product)} onStop={() => setMode("ilustrado")} />
           )}
         </div>
 
@@ -140,15 +141,17 @@ export function TryOn() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={asset(p.variants[0]!.images.front)} alt="" className="aspect-[4/3] w-full object-contain" loading="lazy" width={1600} height={1200} />
-                  <span className="mt-1 block truncate text-xs text-noite">{p.name}</span>
+                  <span className="mt-1 block truncate text-[0.7rem] font-semibold text-bronze">{brandName(p.brand)}</span>
+                  <span className="block truncate text-xs text-noite">{p.name}</span>
                 </button>
               </li>
             ))}
           </ul>
 
           <div className="mt-8 rounded-3xl bg-branco p-6 shadow-[var(--shadow-soft)]">
-            <span className="demo-tag">Modelo demonstrativo</span>
-            <h2 className="mt-3 text-4xl text-noite">{product.name}</h2>
+            <span className="demo-tag">Modelo ilustrativo</span>
+            <p className="mt-4 font-sans text-sm font-semibold tracking-[0.03em] text-bronze">{brandName(product.brand)}</p>
+            <h2 className="mt-1 text-4xl text-noite">{product.name}</h2>
             <p className="mt-2 text-sm text-cinza">{product.description}</p>
             <Swatches product={product} value={variant.id} onChange={setVariantId} size="lg" showLabel className="mt-6" />
             <div className="mt-6 flex flex-col gap-3">

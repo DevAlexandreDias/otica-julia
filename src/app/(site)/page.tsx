@@ -1,5 +1,6 @@
 import { StoryStage } from "@/components/hero/StoryStage";
 import { CollectionShowcase } from "@/components/catalog/CollectionShowcase";
+import { BrandsSection } from "@/components/catalog/BrandsSection";
 import { EditorialSection } from "@/components/editorial/EditorialSection";
 import { Showroom } from "@/components/showroom/Showroom";
 import { StyleQuiz } from "@/components/style-quiz/StyleQuiz";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <>
       <StoryStage />
+      <BrandsSection />
       <CollectionShowcase />
       <EditorialSection />
       <Showroom />

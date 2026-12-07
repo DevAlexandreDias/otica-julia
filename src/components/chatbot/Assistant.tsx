@@ -7,6 +7,7 @@ import { useAssistant, useWhatsApp } from "@/components/providers/AppProviders";
 import { assistantCopy } from "@/data/assistant";
 import { getProduct } from "@/data/products";
 import { categoryShort, shapeLabel } from "@/data/labels";
+import { brandName } from "@/data/brands";
 import { greeting, respond, type AssistantAction, type BotReply } from "@/lib/assistant";
 import { products } from "@/data/products";
 import { readJSON, writeJSON } from "@/lib/storage";
@@ -146,7 +147,8 @@ export function Assistant() {
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={asset(v.images.front)} alt="" className="size-full object-contain" loading="lazy" decoding="async" />
                             </span>
-                            <span className="mt-2 block px-1 font-display text-lg leading-tight text-noite">{p.name}</span>
+                            <span className="mt-2 block px-1 text-[0.7rem] font-semibold text-bronze">{brandName(p.brand)}</span>
+                            <span className="block px-1 font-display text-lg leading-tight text-noite">{p.name}</span>
                             <span className="block px-1 pb-1 text-xs text-cinza">
                               {categoryShort[p.category]}, {shapeLabel[p.shape].toLowerCase()}
                             </span>

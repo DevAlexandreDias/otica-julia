@@ -4,8 +4,9 @@ Demonstração comercial criada pela **KODEX** para a Ótica Júlia (Pirâmide S
 Site estático em Next.js, com armação 3D, narrativa por rolagem, catálogo com filtros, guia de estilo,
 assistente com respostas prontas, provador demonstrativo e atendimento por WhatsApp.
 
-> Os 12 modelos, nomes, referências e imagens são **ilustrativos** (gerados em 3D).
-> Dados da loja vêm do perfil público @oticajuliajp e estão marcados em `src/data/business.ts`.
+> Vitrine **multimarcas** (Ray-Ban, Mormaii, Ralph Lauren, Vogue Eyewear, Versace, Guess, Max&Co., Colcci).
+> Os 14 modelos são **ilustrativos**: desenhos 3D organizados por grife, sem fotos, logotipos ou referências oficiais das marcas.
+> Dados da loja vêm do perfil público @oticajuliajp e estão marcados em `src/data/business.ts` e `src/data/brands.ts`.
 
 ## Rodar localmente
 
@@ -25,7 +26,8 @@ Para demonstrar as duas versões da experiência, acrescente ao endereço:
 
 | O quê | Arquivo |
 |---|---|
-| Telefone, WhatsApp, endereço, horário, pagamento, marcas | `src/data/business.ts` |
+| Telefone, WhatsApp, endereço, horário, pagamento | `src/data/business.ts` |
+| Grifes (nome, frase, origem, status) | `src/data/brands.ts` |
 | Produtos, cores, preços, medidas | `src/data/products.ts` |
 | Vitrines editoriais | `src/data/collections.ts` |
 | Respostas do assistente | `src/data/assistant.ts` (lógica em `src/lib/assistant.ts`) |
@@ -45,7 +47,7 @@ abra `/provador/?beta=camera` para testar e, depois, mude `site.features.tryOnCa
 O processamento é local (MediaPipe no navegador); o modelo de rastreamento é baixado do Google na primeira vez.
 
 ### Trocar os produtos demonstrativos por reais
-1. Em `products.ts`: `demo: false`, `brand`, `reference`, `price` e `dimensions` com dados da loja.
+1. Em `products.ts`: `demo: false`, `brand` (slug de `brands.ts`), referência oficial, `price` e `dimensions` com dados da loja.
 2. Fotos em `public/produtos/<slug>/<cor>-frente.webp`, `-angulo.webp` e `-provador.webp` (frente sem fundo).
 3. Modelo 3D real (opcional): `model: { kind: "gltf", src: "/modelos/<slug>.glb" }`.
 
@@ -83,6 +85,6 @@ scripts/              renders 3D, imagem de compartilhamento, verificações de 
 
 ## Verificações
 
-- `npm run check`: TypeScript, ESLint e 27 testes unitários.
+- `npm run check`: TypeScript, ESLint e 31 testes unitários.
 - `npm run qa:a11y [url]`: axe (WCAG 2.2 AA) nas páginas principais, em 1280 e 390 px.
 - `npm run qa:fluxos`: guia de estilo, WhatsApp, assistente, filtros, favoritos e menu mobile (servidor em :3100).

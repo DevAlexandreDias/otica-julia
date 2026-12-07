@@ -6,6 +6,8 @@ import type { Product } from "@/types/catalog";
 import { Dialog } from "@/components/ui/Dialog";
 import { asset } from "@/lib/paths";
 import { categoryLabel, materialLabel, shapeLabel } from "@/data/labels";
+import { brandName } from "@/data/brands";
+import { fullName } from "@/data/products";
 import { productMessage } from "@/lib/whatsapp";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { FavoriteButton } from "./FavoriteButton";
@@ -23,7 +25,7 @@ export function QuickView({ product, variantId, onVariant, open, onClose }: Prop
   const [view, setView] = useState<"front" | "angle">("front");
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0]!;
   return (
-    <Dialog open={open} onClose={onClose} title={product.name} hideTitle description={`Visualização rápida de ${product.name}`}>
+    <Dialog open={open} onClose={onClose} title={fullName(product)} hideTitle description={`Visualização rápida de ${fullName(product)}`}>
       {open ? (
         <div className="grid gap-6 p-4 sm:p-6 md:grid-cols-[1.25fr_1fr] md:gap-10">
           <div>
@@ -31,7 +33,7 @@ export function QuickView({ product, variantId, onVariant, open, onClose }: Prop
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={asset(view === "front" ? variant.images.front : variant.images.angle)}
-                alt={`${product.name}, ${variant.name}, vista ${view === "front" ? "frontal" : "lateral"}`}
+                alt={`${fullName(product)}, ${variant.name}, vista ${view === "front" ? "frontal" : "lateral"} (imagem ilustrativa)`}
                 className="size-full object-contain p-[5%]"
                 width={1600}
                 height={1200}
@@ -46,8 +48,9 @@ export function QuickView({ product, variantId, onVariant, open, onClose }: Prop
             </div>
           </div>
           <div className="flex flex-col pb-2 md:pt-6">
-            {product.demo ? <span className="demo-tag w-fit">Modelo demonstrativo</span> : null}
-            <h3 className="mt-3 text-[2.4rem] text-noite">{product.name}</h3>
+            {product.demo ? <span className="demo-tag w-fit">Imagem ilustrativa</span> : null}
+            <p className="mt-4 font-sans text-sm font-semibold tracking-[0.03em] text-bronze">{brandName(product.brand)}</p>
+            <h3 className="mt-1 text-[2.4rem] text-noite">{product.name}</h3>
             <p className="mt-1 text-sm text-cinza">Ref. {product.reference}</p>
             <p className="mt-4 text-[0.98rem] leading-relaxed">{product.description}</p>
             <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
@@ -77,7 +80,7 @@ export function QuickView({ product, variantId, onVariant, open, onClose }: Prop
                 <Link href={`/produto/${product.slug}/?cor=${variant.id}`} className="btn btn-outline flex-1 text-noite">
                   Ver página completa
                 </Link>
-                <FavoriteButton slug={product.slug} name={product.name} className="shadow-none ring-1 ring-linha" />
+                <FavoriteButton slug={product.slug} name={fullName(product)} className="shadow-none ring-1 ring-linha" />
               </div>
             </div>
           </div>

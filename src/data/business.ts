@@ -6,7 +6,10 @@
  * Levantamento feito em 07/12/2026 a partir do perfil público @oticajuliajp.
  */
 
-export type Verification = "verificado" | "parcial" | "a-confirmar";
+import { brands as brandList } from "./brands";
+import type { Verification } from "./business-types";
+
+export type { Verification };
 
 export const business = {
   name: "Ótica Júlia",
@@ -70,15 +73,8 @@ export const business = {
   /** Formas de pagamento: a confirmar com a loja. */
   paymentMethods: null as string[] | null,
 
-  /** Marcas que aparecem nos destaques e posts do Instagram. */
-  brands: [
-    { name: "Ray-Ban", source: "Destaque do Instagram" },
-    { name: "Vogue Eyewear", source: "Destaque do Instagram" },
-    { name: "Guess", source: "Destaque do Instagram" },
-    { name: "Max&Co.", source: "Destaque do Instagram" },
-    { name: "Versace", source: "Destaque do Instagram" },
-    { name: "Colcci", source: "Post do Instagram" },
-  ],
+  /** Grifes da vitrine (ver src/data/brands.ts: origem e status de cada uma). */
+  brands: brandList,
   lensBrands: [{ name: "Hoya", source: "Posts do Instagram" }],
 } as const;
 

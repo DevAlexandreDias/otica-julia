@@ -98,7 +98,7 @@ function Scene() {
   if (product.model.kind !== "procedural") return null;
 
   if (view === "trio") {
-    const trio = ["manaira", "areia-vermelha", "jacuma"].map((s) => getProduct(s)!);
+    const trio = ["ralph-lauren-gatinho-acetato", "versace-redondo-oversized", "ray-ban-quadrado-acetato"].map((s) => getProduct(s)!);
     return (
       <>
         <PerspectiveCamera makeDefault position={[0, 0.5, 7.4]} fov={24} />

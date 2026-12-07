@@ -42,7 +42,7 @@ export const intents: IntentDefinition[] = [
   { id: "atendente", keywords: ["atendente", "humano", "pessoa", "falar com", "whatsapp", "zap", "contato", "telefone", "ligar", "email", "e-mail", "equipe", "vendedor"], quickReply: "Quero falar com um atendente" },
   { id: "lentes", keywords: ["lente", "lentes", "hoya", "multifocal", "antirreflexo", "anti reflexo", "filtro azul", "luz azul", "fotossensivel", "transitions"] },
   { id: "saude", keywords: ["exame", "oftalmo", "oftalmologista", "consulta", "medir grau", "dor", "vista cansada", "diagnostico", "tratamento"] },
-  { id: "marcas", keywords: ["marca", "marcas", "grife", "grifes", "ray ban", "rayban", "ray-ban", "vogue", "guess", "versace", "max&co", "max co", "maxco", "colcci"] },
+  { id: "marcas", keywords: ["marca", "marcas", "grife", "grifes", "multimarcas", "ray ban", "rayban", "ray-ban", "mormaii", "ralph", "vogue", "guess", "versace", "max&co", "max co", "maxco", "colcci"], quickReply: "Quais marcas vocês têm?" },
   { id: "provador", keywords: ["provador", "experimentar", "provar", "camera", "como fica", "virtual"] },
   { id: "agradecimento", keywords: ["obrigado", "obrigada", "valeu", "agradeco", "perfeito", "otimo"] },
 ];
@@ -57,4 +57,4 @@ export const assistantCopy = {
   inputPlaceholder: "Escreva sua dúvida",
 } as const;
 
-export const starterReplies: IntentId[] = ["escolher", "modelos", "sol", "localizacao", "atendente"];
+export const starterReplies: IntentId[] = ["escolher", "marcas", "sol", "localizacao", "atendente"];

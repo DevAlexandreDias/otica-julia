@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown } from "lucide-react";
 import { getProduct } from "@/data/products";
+import { brandName } from "@/data/brands";
 import { asset } from "@/lib/paths";
 import { track } from "@/lib/analytics";
 import type { AnchorKey } from "@/components/three/StoryScene";
@@ -16,8 +17,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr: false });
 
-const HERO_PRODUCT = getProduct("manaira")!;
-const TEASER = ["jacuma", "picaozinho", "seixas"].map((s) => getProduct(s)!).filter(Boolean);
+const HERO_PRODUCT = getProduct("ralph-lauren-gatinho-acetato")!;
+const TEASER = ["ray-ban-quadrado-acetato", "mormaii-retangular-esportivo", "vogue-oval-translucido"].map((s) => getProduct(s)!).filter(Boolean);
 
 /**
  * Anotações da cena 2. Os rótulos ficam em colunas fixas (slot = posição em
@@ -182,7 +183,7 @@ export function StoryStage() {
               </div>
               {/* Imagem estática na experiência leve */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/editorial/hero.webp")} alt="Armação gatinho em acetato tartaruga, modelo demonstrativo" width={1800} height={1200} className="hidden w-full lite:block" fetchPriority="high" />
+              <img src={asset("/editorial/hero.webp")} alt="Armação gatinho em acetato tartaruga, imagem ilustrativa" width={1800} height={1200} className="hidden w-full lite:block" fetchPriority="high" />
             </div>
           </div>
 
@@ -284,7 +285,8 @@ export function StoryStage() {
                     <Link href={`/produto/${p.slug}/`} className="group block rounded-2xl bg-branco/80 p-2 shadow-[var(--shadow-soft)] backdrop-blur transition hover:-translate-y-1 md:p-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={asset(p.variants[0]!.images.front)} alt="" className="aspect-[4/3] w-full object-contain" loading="lazy" width={1600} height={1200} />
-                      <span className="mt-1 block truncate px-1 font-display text-base md:text-xl">{p.name}</span>
+                      <span className="mt-1 block truncate px-1 text-[0.7rem] font-semibold text-bronze md:text-xs">{brandName(p.brand)}</span>
+                      <span className="block truncate px-1 font-display text-base md:text-xl">{p.name}</span>
                     </Link>
                   </li>
                 ))}

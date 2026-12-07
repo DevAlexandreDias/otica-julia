@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, RefreshCw } from "lucide-react";
 import type { ColorFamily, FrameShape, Presence, StyleTag } from "@/types/catalog";
 import { products } from "@/data/products";
+import { brandName } from "@/data/brands";
 import { colorFamilyLabel, colorFamilySwatch, shapeLabel } from "@/data/labels";
 import { emptyAnswers, recommend, summarize, type Purpose, type QuizAnswers } from "@/lib/quiz";
 import { quizMessage } from "@/lib/whatsapp";
@@ -264,7 +265,8 @@ export function StyleQuiz() {
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={asset(v.images.front)} alt="" className="size-full object-contain p-2" loading="lazy" width={1600} height={1200} />
                           </span>
-                          <span className="mt-3 block px-1 font-display text-2xl text-noite">{r.product.name}</span>
+                          <span className="mt-3 block px-1 text-xs font-semibold tracking-[0.03em] text-bronze">{brandName(r.product.brand)}</span>
+                          <span className="block px-1 font-display text-2xl text-noite">{r.product.name}</span>
                           <span className="block px-1 pb-1 text-xs text-cinza">
                             {r.reasons.length ? `Combina em ${r.reasons.join(", ")}` : "Uma boa opção para começar"}
                           </span>

@@ -1,6 +1,8 @@
 import { assistantCopy, intents, starterReplies, type IntentId } from "@/data/assistant";
 import { business, fullAddress } from "@/data/business";
 import { shapeLabel } from "@/data/labels";
+import { brands, type Brand } from "@/data/brands";
+import { fullName } from "@/data/products";
 import type { FrameShape, Product } from "@/types/catalog";
 import { normalize } from "@/lib/text";
 import { generalMessage, priceMessage, productMessage, visitMessage } from "@/lib/whatsapp";
@@ -13,7 +15,7 @@ export type AssistantAction =
   | { kind: "tel"; label: string; href: string };
 
 export interface BotReply {
-  intent: IntentId | "formato" | "produto" | "fallback";
+  intent: IntentId | "formato" | "produto" | "marca" | "fallback";
   text: string;
   products?: { slug: string; variantId?: string }[];
   actions?: AssistantAction[];
@@ -74,7 +76,23 @@ export function detectShape(raw: string): FrameShape | null {
 
 export function detectProducts(raw: string, catalog: Product[]): Product[] {
   const text = normalize(raw);
-  return catalog.filter((p) => hasTerm(text, normalize(p.name)) || hasTerm(text, normalize(p.reference)));
+  return catalog.filter((p) => hasTerm(text, normalize(fullName(p))) || hasTerm(text, normalize(p.name)) || hasTerm(text, normalize(p.reference)));
+}
+
+const BRAND_ALIASES: Record<string, string[]> = {
+  "ray-ban": ["ray ban", "rayban", "ray-ban", "rai ban", "raiban"],
+  mormaii: ["mormaii", "mormai", "mormay"],
+  "ralph-lauren": ["ralph lauren", "ralph", "polo ralph"],
+  "vogue-eyewear": ["vogue"],
+  versace: ["versace"],
+  guess: ["guess"],
+  "max-co": ["max&co", "max co", "maxco", "max e co", "max and co"],
+  colcci: ["colcci", "colci"],
+};
+
+export function detectBrand(raw: string): Brand | undefined {
+  const text = normalize(raw);
+  return brands.find((b) => (BRAND_ALIASES[b.slug] ?? [normalize(b.name)]).some((alias) => hasTerm(text, normalize(alias))));
 }
 
 const starter = (): AssistantAction[] =>
@@ -98,13 +116,35 @@ export function respond(raw: string, catalog: Product[]): BotReply {
   const intent = detectIntent(raw);
   const mentioned = detectProducts(raw, catalog);
   const shape = detectShape(raw);
+  const brand = detectBrand(raw);
+
+  // Pergunta sobre uma grife específica
+  if (brand && !mentioned.length && (!intent || ["marcas", "modelos", "sol", "grau", "saudacao", "preco", "escolher"].includes(intent))) {
+    let list = catalog.filter((p) => p.brand === brand.slug);
+    const text = normalize(raw);
+    const wantsSun = ["sol", "solar", "solares"].some((w) => hasTerm(text, w));
+    const wantsRx = ["grau", "receituario", "receita"].some((w) => hasTerm(text, w));
+    if (wantsSun !== wantsRx) list = list.filter((p) => p.category === (wantsSun ? "sol" : "grau"));
+    if (shape) list = list.filter((p) => p.shape === shape);
+    return {
+      intent: "marca",
+      text: list.length
+        ? `Na vitrine do site, estes são modelos ${brand.name}. As imagens são ilustrativas e a disponibilidade de cada modelo é confirmada pela equipe.`
+        : `Não encontrei modelos ${brand.name} com esse filtro na vitrine do site. A equipe pode informar o que há na loja.`,
+      products: list.length ? cards(list) : undefined,
+      actions: [
+        { kind: "link", label: `Ver tudo de ${brand.name}`, href: `/colecao/?marca=${brand.slug}` },
+        { kind: "whatsapp", label: `Perguntar sobre ${brand.name}`, message: `Olá! Gostaria de saber quais modelos ${brand.name} vocês têm disponíveis.` },
+      ],
+    };
+  }
 
   // Pergunta de preço sobre um modelo específico.
   if (intent === "preco" && mentioned[0]) {
     const p = mentioned[0];
     return {
       intent: "preco",
-      text: `Os valores ainda não estão publicados no site. Posso preparar uma mensagem para a equipe pedindo o valor do modelo ${p.name}.`,
+      text: `Os valores ainda não estão publicados no site. Posso preparar uma mensagem para a equipe pedindo o valor do modelo ${fullName(p)}.`,
       products: [{ slug: p.slug }],
       actions: [{ kind: "whatsapp", label: "Pedir valor pelo WhatsApp", message: priceMessage(p) }],
     };
@@ -115,10 +155,10 @@ export function respond(raw: string, catalog: Product[]): BotReply {
     const p = mentioned[0]!;
     return {
       intent: "produto",
-      text: mentioned.length > 1 ? "Encontrei estes modelos:" : `Este é o modelo ${p.name}. Ele faz parte da coleção demonstrativa do site.`,
+      text: mentioned.length > 1 ? "Encontrei estes modelos:" : `Este é o modelo ${fullName(p)}. A imagem é ilustrativa; a disponibilidade é confirmada pela equipe.`,
       products: cards(mentioned),
       actions: [
-        { kind: "link", label: `Ver detalhes de ${p.name}`, href: `/produto/${p.slug}/` },
+        { kind: "link", label: `Ver detalhes de ${fullName(p)}`, href: `/produto/${p.slug}/` },
         { kind: "whatsapp", label: "Consultar disponibilidade", message: productMessage(p) },
       ],
     };
@@ -163,7 +203,7 @@ export function respond(raw: string, catalog: Product[]): BotReply {
       const featured = catalog.filter((p) => p.featured);
       return {
         intent,
-        text: "Estes são alguns destaques da coleção. Lembrando: nesta demonstração os modelos são ilustrativos.",
+        text: "Estes são alguns destaques da vitrine multimarcas. Nesta demonstração, as imagens dos modelos são ilustrativas.",
         products: cards(featured),
         actions: [{ kind: "link", label: "Ver a coleção completa", href: "/colecao/" }],
       };
@@ -263,8 +303,11 @@ export function respond(raw: string, catalog: Product[]): BotReply {
     case "marcas":
       return {
         intent,
-        text: `Nos destaques do Instagram da loja aparecem: ${business.brands.map((b) => b.name).join(", ")}. A disponibilidade de cada modelo é confirmada pela equipe.`,
-        actions: [{ kind: "whatsapp", label: "Consultar uma marca", message: "Olá! Gostaria de saber quais modelos de uma marca vocês têm disponíveis." }],
+        text: `A vitrine do site reúne ${business.brands.map((b) => b.name).join(", ")}. A disponibilidade de cada marca e modelo é confirmada pela equipe.`,
+        actions: [
+          ...business.brands.slice(0, 4).map((b) => ({ kind: "reply" as const, label: b.name, text: `Quero ver ${b.name}` })),
+          { kind: "link", label: "Ver todas as grifes", href: "/#grifes" },
+        ],
       };
 
     case "provador":

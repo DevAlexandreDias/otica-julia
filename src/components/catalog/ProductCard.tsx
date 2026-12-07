@@ -5,6 +5,8 @@ import { useState } from "react";
 import { Eye } from "lucide-react";
 import type { Product } from "@/types/catalog";
 import { categoryShort, shapeLabel } from "@/data/labels";
+import { brandName } from "@/data/brands";
+import { fullName } from "@/data/products";
 import { asset } from "@/lib/paths";
 import { productMessage } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
@@ -54,9 +56,9 @@ export function ProductCard({ product, initialVariant, size = "default", heading
         </Link>
         <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-1.5">
           {product.isNew ? <span className="rounded-full bg-noite px-2.5 py-1 text-xs font-medium text-branco">Novidade</span> : null}
-          {product.demo ? <span className="demo-tag">Demonstrativo</span> : null}
+          {product.demo ? <span className="demo-tag">Ilustrativo</span> : null}
         </div>
-        <FavoriteButton slug={product.slug} name={product.name} className="absolute right-3 top-3" />
+        <FavoriteButton slug={product.slug} name={fullName(product)} className="absolute right-3 top-3" />
         <button
           type="button"
           onClick={() => {
@@ -68,7 +70,7 @@ export function ProductCard({ product, initialVariant, size = "default", heading
         >
           <Eye aria-hidden className="size-4" />
           <span>
-            Visualização rápida<span className="sr-only"> de {product.name}</span>
+            Visualização rápida<span className="sr-only"> de {fullName(product)}</span>
           </span>
         </button>
       </div>
@@ -76,9 +78,10 @@ export function ProductCard({ product, initialVariant, size = "default", heading
       <div className="mt-4 flex flex-1 flex-col px-1">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <H className="font-display text-[1.6rem] leading-tight text-noite">
-              <Link href={href} className="rounded-sm hover:underline hover:decoration-1 hover:underline-offset-4" onClick={() => track("product_view", { slug: product.slug, from: "card-title" })}>
-                {product.name}
+            <H className="leading-tight text-noite">
+              <Link href={href} className="group/title rounded-sm" onClick={() => track("product_view", { slug: product.slug, from: "card-title" })}>
+                <span className="block font-sans text-[0.82rem] font-semibold tracking-[0.03em] text-bronze">{brandName(product.brand)}</span>{" "}
+                <span className="mt-0.5 block font-display text-[1.6rem] group-hover/title:underline group-hover/title:decoration-1 group-hover/title:underline-offset-4">{product.name}</span>
               </Link>
             </H>
             <p className="mt-1 text-sm text-cinza">
@@ -97,10 +100,10 @@ export function ProductCard({ product, initialVariant, size = "default", heading
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
           <Link href={href} className="btn btn-outline min-h-11 px-4 text-sm text-noite">
-            Ver detalhes<span className="sr-only"> de {product.name}</span>
+            Ver detalhes<span className="sr-only"> de {fullName(product)}</span>
           </Link>
           <WhatsAppButton message={productMessage(product, variant)} context="card" className="btn btn-ghost min-h-11 px-3 text-sm text-marinho">
-            Consultar pelo WhatsApp<span className="sr-only"> sobre {product.name}</span>
+            Consultar pelo WhatsApp<span className="sr-only"> sobre {fullName(product)}</span>
           </WhatsAppButton>
         </div>
       </div>

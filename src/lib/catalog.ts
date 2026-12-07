@@ -1,11 +1,13 @@
 import type { Audience, Category, ColorFamily, FrameShape, Material, Product } from "@/types/catalog";
 import { matchesQuery } from "@/lib/text";
 import { collections } from "@/data/collections";
+import { brands, brandName } from "@/data/brands";
 
-export type SortKey = "destaques" | "novidades" | "nome" | "menor-preco" | "maior-preco";
+export type SortKey = "destaques" | "novidades" | "marca" | "nome" | "menor-preco" | "maior-preco";
 
 export interface CatalogFilters {
   q: string;
+  marca: string[];
   categoria: Category[];
   publico: Audience[];
   formato: FrameShape[];
@@ -23,6 +25,7 @@ export interface CatalogFilters {
 
 export const emptyFilters: CatalogFilters = {
   q: "",
+  marca: [],
   categoria: [],
   publico: [],
   formato: [],
@@ -41,7 +44,7 @@ const AUDIENCES: Audience[] = ["feminino", "masculino", "unissex"];
 const SHAPES: FrameShape[] = ["redondo", "quadrado", "retangular", "gatinho", "aviador", "oval"];
 const MATERIALS: Material[] = ["acetato", "metal", "misto"];
 const COLORS: ColorFamily[] = ["preto", "tartaruga", "dourado", "prateado", "grafite", "azul", "vinho", "verde", "cristal", "rose"];
-const SORTS: SortKey[] = ["destaques", "novidades", "nome", "menor-preco", "maior-preco"];
+const SORTS: SortKey[] = ["destaques", "novidades", "marca", "nome", "menor-preco", "maior-preco"];
 
 function pickList<T extends string>(raw: string | null, allowed: readonly T[]): T[] {
   if (!raw) return [];
@@ -60,6 +63,7 @@ export function parseFilters(params: URLSearchParams): CatalogFilters {
   const ordem = params.get("ordem");
   return {
     q: (params.get("q") ?? "").slice(0, 80),
+    marca: pickList(params.get("marca"), brands.map((b) => b.slug)),
     categoria: pickList(params.get("categoria"), CATEGORIES),
     publico: pickList(params.get("publico"), AUDIENCES),
     formato: pickList(params.get("formato"), SHAPES),
@@ -77,6 +81,7 @@ export function parseFilters(params: URLSearchParams): CatalogFilters {
 export function serializeFilters(f: CatalogFilters): string {
   const p = new URLSearchParams();
   if (f.q.trim()) p.set("q", f.q.trim());
+  if (f.marca.length) p.set("marca", f.marca.join(","));
   if (f.categoria.length) p.set("categoria", f.categoria.join(","));
   if (f.publico.length) p.set("publico", f.publico.join(","));
   if (f.formato.length) p.set("formato", f.formato.join(","));
@@ -92,13 +97,14 @@ export function serializeFilters(f: CatalogFilters): string {
 }
 
 export function searchText(p: Product): string {
-  return [p.name, p.reference, p.shape, p.material, p.category === "sol" ? "sol solar" : "grau receituario", p.audience, ...p.variants.map((v) => v.name)].join(" ");
+  return [brandName(p.brand), p.name, p.reference, p.shape, p.material, p.category === "sol" ? "sol solar" : "grau receituario", p.audience, ...p.variants.map((v) => v.name)].join(" ");
 }
 
 export function matchesFilters(p: Product, f: CatalogFilters, favorites: string[] = []): boolean {
   if (f.vitrine && !collections.find((c) => c.id === f.vitrine)?.productSlugs.includes(p.slug)) return false;
   if (f.favoritos && !favorites.includes(p.slug)) return false;
   if (f.q && !matchesQuery(searchText(p), f.q)) return false;
+  if (f.marca.length && !(p.brand && f.marca.includes(p.brand))) return false;
   if (f.categoria.length && !f.categoria.includes(p.category)) return false;
   // Armações unissex aparecem também nos filtros feminino e masculino.
   if (f.publico.length && !f.publico.includes(p.audience) && !(p.audience === "unissex" && f.publico.some((a) => a !== "unissex"))) return false;
@@ -120,6 +126,8 @@ export function sortProducts(list: Product[], ordem: SortKey): Product[] {
   switch (ordem) {
     case "nome":
       return copy.sort(byName);
+    case "marca":
+      return copy.sort((a, b) => brandName(a.brand).localeCompare(brandName(b.brand), "pt-BR") || byName(a, b));
     case "novidades":
       return copy.sort((a, b) => Number(b.isNew) - Number(a.isNew) || byName(a, b));
     case "menor-preco":
@@ -146,6 +154,7 @@ export function preferredVariantId(p: Product, f: Pick<CatalogFilters, "cor">): 
 
 export function activeFilterCount(f: CatalogFilters): number {
   return (
+    f.marca.length +
     f.categoria.length +
     f.publico.length +
     f.formato.length +
@@ -162,6 +171,7 @@ export function activeFilterCount(f: CatalogFilters): number {
 export function availableOptions(list: Product[]) {
   const uniq = <T,>(arr: T[]) => [...new Set(arr)];
   return {
+    marca: brands.map((b) => b.slug).filter((slug) => list.some((p) => p.brand === slug)),
     categoria: CATEGORIES.filter((c) => list.some((p) => p.category === c)),
     publico: AUDIENCES.filter((a) => list.some((p) => p.audience === a)),
     formato: SHAPES.filter((s) => list.some((p) => p.shape === s)),
@@ -174,6 +184,7 @@ export function availableOptions(list: Product[]) {
 
 export function relatedProducts(product: Product, list: Product[], count = 3): Product[] {
   const score = (p: Product) =>
+    (p.brand && p.brand === product.brand ? 2 : 0) +
     (p.category === product.category ? 3 : 0) +
     (p.shape === product.shape ? 2 : 0) +
     p.style.filter((s) => product.style.includes(s)).length +

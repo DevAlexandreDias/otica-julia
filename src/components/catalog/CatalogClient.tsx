@@ -6,6 +6,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { products } from "@/data/products";
 import { collections } from "@/data/collections";
 import { audienceLabel, categoryLabel, colorFamilyLabel, materialLabel, shapeLabel } from "@/data/labels";
+import { brandName, getBrand } from "@/data/brands";
 import { activeFilterCount, emptyFilters, filterProducts, parseFilters, preferredVariantId, serializeFilters, type CatalogFilters, type SortKey } from "@/lib/catalog";
 import { track } from "@/lib/analytics";
 import { useFavorites } from "@/components/providers/AppProviders";
@@ -16,6 +17,7 @@ import { FilterPanel } from "./FilterPanel";
 const SORT_LABEL: Record<SortKey, string> = {
   destaques: "Destaques",
   novidades: "Novidades primeiro",
+  marca: "Marca (A a Z)",
   nome: "Nome (A a Z)",
   "menor-preco": "Menor preço",
   "maior-preco": "Maior preço",
@@ -56,8 +58,10 @@ export function CatalogClient() {
   const results = filterProducts(products, filters, favorites);
   const count = activeFilterCount(filters);
   const vitrine = collections.find((c) => c.id === filters.vitrine);
+  const singleBrand = filters.marca.length === 1 ? getBrand(filters.marca[0]) : undefined;
 
   const chips: { label: string; remove: CatalogFilters }[] = [
+    ...filters.marca.map((m) => ({ label: brandName(m), remove: { ...filters, marca: filters.marca.filter((x) => x !== m) } })),
     ...filters.categoria.map((c) => ({ label: categoryLabel[c], remove: { ...filters, categoria: filters.categoria.filter((x) => x !== c) } })),
     ...filters.publico.map((a) => ({ label: audienceLabel[a], remove: { ...filters, publico: filters.publico.filter((x) => x !== a) } })),
     ...filters.formato.map((s) => ({ label: shapeLabel[s], remove: { ...filters, formato: filters.formato.filter((x) => x !== s) } })),
@@ -77,23 +81,25 @@ export function CatalogClient() {
     <div className="container-lux pb-24 pt-[calc(var(--header-h)+var(--demo-bar-h)+3rem)]">
       <div className="flex flex-col gap-6 border-b border-linha pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-[clamp(2.8rem,6vw,5rem)] leading-none text-noite">{filters.favoritos ? "Seus favoritos" : vitrine ? vitrine.title : "Coleção"}</h1>
+          <h1 className="text-[clamp(2.8rem,6vw,5rem)] leading-none text-noite">{filters.favoritos ? "Seus favoritos" : vitrine ? vitrine.title : singleBrand ? singleBrand.name : "Coleção"}</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-cinza">
             {filters.favoritos
               ? "As armações que você salvou ficam guardadas só neste aparelho."
               : vitrine
                 ? vitrine.description
-                : "Filtre por categoria, formato, material e cor, ou busque pelo nome e pela referência."}
+                : singleBrand
+                  ? `${singleBrand.note}. Modelos da grife na vitrine da Ótica Júlia.`
+                  : "Óculos de sol e armações de grau de várias grifes. Filtre por marca, formato, material e cor, ou busque pelo nome."}
           </p>
           <p className="mt-3 text-sm text-cinza">
             <span className="demo-tag mr-2 align-middle">Demonstração</span>
-            Modelos ilustrativos, sem preço ou estoque reais.
+            Imagens e modelos ilustrativos, organizados por grife. Sem preço ou estoque reais.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
           <div className="relative min-w-0 flex-1 lg:w-80">
             <label htmlFor="busca" className="sr-only">
-              Buscar por nome ou referência
+              Buscar por marca, modelo ou referência
             </label>
             <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-cinza" />
             <input
@@ -101,7 +107,7 @@ export function CatalogClient() {
               type="search"
               value={query}
               onChange={(e) => onSearch(e.target.value)}
-              placeholder="Buscar por nome ou referência"
+              placeholder="Buscar marca ou modelo"
               autoComplete="off"
               className="min-h-12 w-full rounded-full border border-linha bg-branco pl-11 pr-4 text-base outline-none placeholder:text-cinza focus-visible:border-marinho"
             />

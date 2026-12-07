@@ -27,7 +27,7 @@ export default function PrivacidadePage() {
       <div className="mt-12">
         <Section id="demonstracao" title="Esta é uma demonstração">
           <p>
-            Esta versão foi criada pela KODEX como proposta para a {business.name}. Os modelos de armação, nomes, referências e imagens são ilustrativos e foram gerados em 3D. Não há preços, estoque ou vendas neste site.
+            Esta versão foi criada pela KODEX como proposta para a {business.name}. A vitrine é organizada por grifes, mas os modelos e as imagens são ilustrações em 3D, não fotos nem referências oficiais das marcas. Não há preços, estoque ou vendas neste site.
           </p>
           <p>
             Telefone, e-mail, Instagram, grifes citadas e a localização no {business.address.venue} foram retirados do perfil público da loja. Horários e formas de pagamento ainda serão confirmados.

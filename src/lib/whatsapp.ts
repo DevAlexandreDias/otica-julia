@@ -1,5 +1,6 @@
 import { business } from "@/data/business";
 import type { ColorVariant, Product } from "@/types/catalog";
+import { fullName } from "@/data/products";
 
 const MAX_MESSAGE = 1000;
 
@@ -20,11 +21,11 @@ export function whatsappUrl(message: string): string | null {
 
 export function productMessage(product: Product, variant?: ColorVariant): string {
   const color = variant ? `, na cor ${variant.name}` : "";
-  return `Olá! Conheci a Ótica Júlia pelo site e gostaria de saber mais sobre a armação ${product.name} (ref. ${product.reference})${color}. Poderiam me informar a disponibilidade?`;
+  return `Olá! Conheci a Ótica Júlia pelo site e gostaria de saber mais sobre a armação ${fullName(product)} (ref. ${product.reference})${color}. Poderiam me informar a disponibilidade?`;
 }
 
 export function quizMessage(summary: string, picks: Product[]): string {
-  const names = picks.map((p) => p.name).join(", ");
+  const names = picks.map((p) => fullName(p)).join(", ");
   const list = names ? ` Gostei destes modelos: ${names}.` : "";
   return `Olá! Fiz o guia de estilo no site da Ótica Júlia. ${summary}${list} Podem me ajudar a escolher minha armação?`;
 }
@@ -38,5 +39,5 @@ export function visitMessage(): string {
 }
 
 export function priceMessage(product: Product): string {
-  return `Olá! Gostaria de saber o valor da armação ${product.name} (ref. ${product.reference}).`;
+  return `Olá! Gostaria de saber o valor da armação ${fullName(product)} (ref. ${product.reference}).`;
 }
