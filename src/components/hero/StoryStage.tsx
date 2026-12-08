@@ -191,7 +191,7 @@ export function StoryStage() {
             type="button"
             data-cue
             onClick={() => goToScene(0)}
-            className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-10 flex -translate-x-1/2 animate-[fade-up_0.8s_var(--ease-lux)_1.6s_both] flex-col items-center gap-2 text-xs text-branco/75 lite:hidden"
+            className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-10 flex -translate-x-1/2 animate-[fade-up_0.8s_var(--ease-lux)_1.6s_both] flex-col items-center gap-2 text-xs text-branco/75 max-md:hidden lite:hidden"
           >
             Role para descobrir
             <ArrowDown aria-hidden className="size-4 animate-bounce" />
@@ -293,6 +293,17 @@ export function StoryStage() {
               </ul>
             </div>
           </div>
+
+          {/* Atalho para quem quer ir direto à vitrine */}
+          <a
+            href="#grifes"
+            className={`absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[var(--gutter)] z-20 inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium backdrop-blur transition-opacity md:left-[var(--gutter)] md:right-auto lite:hidden ${
+              scene >= 2 ? "bg-noite/10 text-noite hover:bg-noite/15" : "bg-branco/10 text-branco hover:bg-branco/20"
+            } ${scene === 3 ? "pointer-events-none opacity-0" : "opacity-100"}`}
+            onClick={() => track("cta_click", { cta: "pular-apresentacao" })}
+          >
+            Pular apresentação
+          </a>
 
           {/* Indicador de cenas (sequência real da narrativa) */}
           <nav aria-label="Cenas da apresentação" className="absolute right-[clamp(1rem,3vw,2.5rem)] top-1/2 z-20 hidden -translate-y-1/2 lg:block lite:hidden">

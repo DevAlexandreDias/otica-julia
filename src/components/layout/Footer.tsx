@@ -48,6 +48,9 @@ export function Footer() {
 
       <div className="container-lux mt-16 flex flex-col gap-3 border-t border-branco/12 pt-6 text-[0.8125rem] text-branco/55 md:flex-row md:items-center md:justify-between md:pr-48">
         <p>© {year} {business.name}. Demonstração comercial: modelos, imagens e referências são ilustrativos.</p>
+        <a href="#conteudo" className="link-lux w-fit text-branco/80">
+          Voltar ao topo
+        </a>
         <p>
           Experiência digital por{" "}
           <a className="link-lux text-branco/80" href={site.agency.url} target="_blank" rel="noopener noreferrer">

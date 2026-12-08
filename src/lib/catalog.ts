@@ -97,7 +97,7 @@ export function serializeFilters(f: CatalogFilters): string {
 }
 
 export function searchText(p: Product): string {
-  return [brandName(p.brand), p.name, p.reference, p.shape, p.material, p.category === "sol" ? "sol solar" : "grau receituario", p.audience, ...p.variants.map((v) => v.name)].join(" ");
+  return [brandName(p.brand), p.name, p.reference, p.shape, p.material, p.category === "sol" ? "oculos de sol solar" : "oculos de grau receituario armacao", p.audience, ...p.variants.map((v) => v.name)].join(" ");
 }
 
 export function matchesFilters(p: Product, f: CatalogFilters, favorites: string[] = []): boolean {
