@@ -1,4 +1,4 @@
-:HL["/otica-julia/_next/static/chunks/2dwgyqdp0_mf5.css","style"]
+:HL["/otica-julia/_next/static/chunks/151xry8u68cb0.css","style"]
 :HL["/otica-julia/_next/static/media/bodoni_moda-s.p.0upi7cxdvpner.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/otica-julia/_next/static/media/jost-s.p.2_4ymh7gr-8lu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/otica-julia/_next/static/media/yellowtail-s.p.1wc8_oedgb9la.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"colcci-quadrado-encorpado","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"produto","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"dhviwfo9wKTepWcKTqpsi","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"vXWfp_wAZyF0GAifLfdEM","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
