@@ -9,7 +9,7 @@ const SAMPLE = getProduct("versace-redondo-oversized")!;
 export function TryOnTeaser() {
   const v = SAMPLE.variants[0]!;
   return (
-    <section aria-labelledby="provador-titulo" className="bg-marfim py-[clamp(4rem,8vw,7rem)]">
+    <section aria-labelledby="provador-titulo" className="bg-marfim pt-section">
       <div className="container-lux">
       <div className="grid items-center gap-10 rounded-[2.5rem] bg-branco p-8 shadow-[var(--shadow-soft)] md:grid-cols-2 md:p-14">
         <div className="relative mx-auto aspect-square w-full max-w-sm">

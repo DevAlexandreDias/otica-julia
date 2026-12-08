@@ -6,7 +6,7 @@ import { products } from "@/data/products";
 /** Diretório de grifes: o coração da vitrine multimarcas. */
 export function BrandsSection() {
   return (
-    <section id="grifes" aria-labelledby="grifes-titulo" className="bg-marfim pt-[clamp(5rem,10vw,8rem)]">
+    <section id="grifes" aria-labelledby="grifes-titulo" className="bg-marfim pt-section">
       <div className="container-lux grid gap-10 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
         <div className="flex flex-col justify-between gap-6">
           <div>

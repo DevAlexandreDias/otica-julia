@@ -56,7 +56,7 @@ export function Showroom() {
   const ctrl = "grid size-11 place-items-center rounded-full bg-branco/10 text-branco ring-1 ring-branco/20 backdrop-blur transition hover:bg-branco/20";
 
   return (
-    <section id="showroom" aria-labelledby="showroom-titulo" className="on-dark relative overflow-hidden bg-noite py-[clamp(5rem,10vw,8rem)] text-branco">
+    <section id="showroom" aria-labelledby="showroom-titulo" className="on-dark relative overflow-hidden bg-noite py-section text-branco">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_50%,rgba(42,80,150,0.45),transparent_70%)]" />
       <div className="container-lux relative">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -66,8 +66,8 @@ export function Showroom() {
           <p className="max-w-sm text-branco/75">Gire, aproxime e troque as cores. Cada armação pode ser vista de todos os ângulos.</p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-          <div ref={box} className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-[radial-gradient(70%_70%_at_50%_45%,#1d3c78_0%,#142546_55%,#0e1b35_100%)] ring-1 ring-branco/10 max-sm:aspect-square">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+          <div ref={box} className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[2rem] bg-[radial-gradient(70%_70%_at_50%_45%,#1d3c78_0%,#142546_55%,#0e1b35_100%)] ring-1 ring-branco/10 max-sm:aspect-square">
             {full && mount ? (
               <ShowroomScene ref={sceneRef} product={product} variant={variant} onInteract={() => interact("drag")} />
             ) : (
@@ -109,7 +109,7 @@ export function Showroom() {
             </div>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <div role="tablist" aria-label="Modelos do showroom" className="-mx-1 flex gap-1 overflow-x-auto pb-2 scrollbar-none">
               {MODELS.map((m, i) => (
                 <button

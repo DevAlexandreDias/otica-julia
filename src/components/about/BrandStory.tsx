@@ -7,7 +7,7 @@ import { Wordmark } from "@/components/layout/Wordmark";
 /** Seção institucional: só com informações verificadas no perfil público da loja. */
 export function BrandStory() {
   return (
-    <section id="sobre" aria-labelledby="sobre-titulo" className="bg-marfim py-[clamp(5rem,10vw,9rem)]">
+    <section id="sobre" aria-labelledby="sobre-titulo" className="bg-marfim py-section">
       <div className="container-lux grid items-center gap-12 lg:grid-cols-12">
         <figure className="lg:col-span-5">
           <div className="on-dark relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-[linear-gradient(180deg,#1d3c78_0%,#142546_100%)] p-10 text-center text-branco">

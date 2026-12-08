@@ -28,7 +28,7 @@ export function DemoBar() {
   if (hidden) return null;
   return (
     <div className="on-dark relative z-10 bg-marinho text-branco">
-      <div className="container-lux flex h-9 items-center justify-center gap-3 pr-12 text-[0.8125rem] sm:pr-[clamp(1.25rem,4vw,3.5rem)]">
+      <div className="container-lux flex h-9 items-center justify-center gap-3 pr-12 text-[0.8125rem] sm:pr-[var(--gutter)]">
         <p className="truncate">
           <span className="font-medium">Demonstração KODEX.</span>{" "}
           <span className="text-branco/85 max-sm:hidden">Modelos e imagens são ilustrativos.</span>

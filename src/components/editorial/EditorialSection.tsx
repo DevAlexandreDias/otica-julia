@@ -17,7 +17,7 @@ const productNames = (slugs: string[]) =>
 export function EditorialSection() {
   const [atemporal, personalidade, perspectivas] = collections as [(typeof collections)[0], (typeof collections)[0], (typeof collections)[0]];
   return (
-    <section id="editorial" aria-labelledby="editorial-titulo" className="overflow-hidden bg-marfim pb-[clamp(5rem,10vw,9rem)]">
+    <section id="editorial" aria-labelledby="editorial-titulo" className="overflow-hidden bg-marfim pb-section">
       <div className="container-lux">
         <h2 id="editorial-titulo" className="max-w-[18ch] text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[1] text-noite">
           Não é apenas uma armação. É uma expressão.
@@ -25,7 +25,7 @@ export function EditorialSection() {
       </div>
 
       {/* 01: muito espaço, composição leve */}
-      <article className="container-lux mt-[clamp(3.5rem,8vw,7rem)] grid items-center gap-10 md:grid-cols-12">
+      <article className="container-lux mt-block grid items-center gap-10 md:grid-cols-12">
         <div className="md:col-span-4 md:col-start-2">
           <p className="font-display text-2xl text-bronze">{atemporal.index}</p>
           <h3 className="mt-2 text-[clamp(2rem,3.6vw,3rem)] text-noite">{atemporal.title}</h3>
@@ -45,9 +45,9 @@ export function EditorialSection() {
       </article>
 
       {/* 02: enquadramento próximo, tipografia ousada, fundo escuro */}
-      <article className="on-dark relative mt-[clamp(4rem,9vw,8rem)] bg-noite text-branco">
+      <article className="on-dark relative mt-block bg-noite text-branco">
         <div className="container-lux grid items-stretch gap-0 md:grid-cols-12">
-          <Reveal className="relative -mx-[clamp(1.25rem,4vw,3.5rem)] min-h-[24rem] overflow-hidden md:col-span-7 md:mx-0 md:-ml-[clamp(1.25rem,4vw,3.5rem)]">
+          <Reveal className="relative -mx-[var(--gutter)] min-h-[24rem] overflow-hidden md:col-span-7 md:mx-0 md:-ml-[var(--gutter)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("/editorial/detalhe.webp")} alt="Detalhe aproximado da dobradiça e do acetato tartaruga" width={1400} height={1400} loading="lazy" className="absolute inset-0 size-full scale-125 object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-noite/90 max-md:bg-gradient-to-t" />
@@ -66,7 +66,7 @@ export function EditorialSection() {
       </article>
 
       {/* 03: luz, textura e contraste */}
-      <article className="container-lux mt-[clamp(4rem,9vw,8rem)] grid items-center gap-10 md:grid-cols-12">
+      <article className="container-lux mt-block grid items-center gap-10 md:grid-cols-12">
         <Reveal className="order-2 md:order-1 md:col-span-7">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-[linear-gradient(115deg,#e7ddcf_0%,#e7ddcf_48%,#d8cab6_48%,#d8cab6_100%)]">
             <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.18)_0_2px,transparent_2px_18px)] mix-blend-soft-light" />

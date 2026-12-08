@@ -101,7 +101,7 @@ export function StyleQuiz() {
     "relative flex h-full cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-linha bg-branco p-5 text-left transition hover:border-mocha has-[:checked]:border-noite has-[:checked]:bg-noite has-[:checked]:text-branco has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-marinho-2";
 
   return (
-    <section id="estilo" aria-labelledby="estilo-titulo" className="bg-areia py-[clamp(5rem,10vw,8rem)]">
+    <section id="estilo" aria-labelledby="estilo-titulo" className="bg-areia py-section">
       <div className="container-lux">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>

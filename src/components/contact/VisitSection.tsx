@@ -14,7 +14,7 @@ export function VisitSection() {
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`${a.venue}, ${a.street}, ${a.city} - ${a.state}`)}&output=embed`;
 
   return (
-    <section id="visita" aria-labelledby="visita-titulo" className="on-dark relative overflow-hidden bg-marinho py-[clamp(5rem,10vw,8rem)] text-branco">
+    <section id="visita" aria-labelledby="visita-titulo" className="on-dark relative overflow-hidden bg-marinho py-section text-branco">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full border border-branco/10" />
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-[36rem] rounded-full border border-champanhe/20" />
       <div className="container-lux relative grid gap-12 lg:grid-cols-2 lg:items-center">

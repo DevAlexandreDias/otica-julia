@@ -9,7 +9,7 @@ const pick = (slug: string) => getProduct(slug)!;
 export function CollectionShowcase() {
   const brandCount = new Set(products.map((p) => p.brand)).size;
   return (
-    <section id="colecao" aria-labelledby="colecao-titulo" className="bg-marfim py-[clamp(5rem,10vw,9rem)]">
+    <section id="colecao" aria-labelledby="colecao-titulo" className="bg-marfim py-section">
       <div className="container-lux grid gap-x-6 gap-y-14 md:grid-cols-6">
         <div className="flex flex-col justify-end md:col-span-2 md:pb-16">
           <h2 id="colecao-titulo" className="text-[clamp(2.6rem,5vw,4.25rem)] text-noite">
